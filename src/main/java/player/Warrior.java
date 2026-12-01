@@ -14,7 +14,6 @@ public class Warrior extends PlayerClass {
         super(name, ClassType.WARRIOR);
         slash = new Slash(this);
         defensiveStance = new DefensiveStance(this);
-        setWeapon(new Weapon(Weapon.WeaponType.MELEE, 1));
     }
 
     @Override

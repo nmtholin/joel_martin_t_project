@@ -14,7 +14,6 @@ public class Mage extends PlayerClass {
         super(name, ClassType.MAGE);
         fireball = new Fireball(this);
         frostArmor = new FrostArmor(this);
-        setWeapon(new Weapon(Weapon.WeaponType.CASTER, 1));
     }
 
     @Override
