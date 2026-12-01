@@ -4,7 +4,7 @@ import player.equipment.Armor;
 
 public class ElvenMail extends Armor {
 
-    public ElvenMail(int healthIncrease, ArmorType armorType, int level) {
+    public ElvenMail() {
         super("Elven Mail",50, ArmorType.PLATE, 2);
     }
 }

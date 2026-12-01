@@ -5,7 +5,7 @@ import player.equipment.Armor;
 public class PlateArmor extends Armor {
 
 
-    public PlateArmor(int healthIncrease, ArmorType armorType, int level) {
+    public PlateArmor() {
         super("Plate Armor",30,ArmorType.PLATE, 1);
     }
 }
