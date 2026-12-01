@@ -23,7 +23,7 @@ public class App {
 
         app = Javalin.create(config -> {
             config.staticFiles.add("/public");
-        }).start(8080);
+        }).start(1337);
 
         player = new Mage("Martin");
 
