@@ -19,11 +19,14 @@ public class Fireball extends Ability {
         maxDamage = 10;
     }
 
-    public void cast(Enemy target) {
+    public int cast(Enemy target) {
         int min = minDamage + player.getWeapon().getMinDamage();
         int max = maxDamage + player.getWeapon().getMaxDamage();
         System.out.printf("%s casts fireball on %s%n", player.getName(), target.getName());
-        target.takeDamage(RandomGenerator.getDefault().nextInt(min, max + 1));
+        player.decreaseResource(5);
+        int damage = RandomGenerator.getDefault().nextInt(min, max + 1);
+        target.takeDamage(damage);
+        return damage;
     }
 
     public int getMaxDamage() {

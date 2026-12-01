@@ -48,22 +48,17 @@ public class EnemyGenerator {
 
     public static Boss createImpBoss() {
         return new Boss
-                ("Sven, Lord of (s)Imps", 75, 1, 10, 20, 5);
+                (BossNameGenerator.generate(), 75, 1, 10, 20, 5);
     }
 
     public static Boss createSkeletonBoss() {
         return new Boss
-                ("Skeletor", 100, 2, 15, 24, 6);
+                (BossNameGenerator.generate(), 100, 2, 15, 24, 6);
     }
 
     public static Boss createMinotaurBoss() {
         return new Boss
-                ("Beastman", 125, 3, 20, 28, 7);
+                (BossNameGenerator.generate(), 125, 3, 20, 28, 7);
     }
 
-/*
-Create with:
- NormanEnemy imp1 = EnemyGenerator.createImp();
- Boss boss3 = EnemeyGenerator.createMinotaurBoss();
-*/
 }

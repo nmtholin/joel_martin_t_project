@@ -23,8 +23,28 @@ public class Mage extends PlayerClass {
     }
 
     @Override
+    public String getOffensiveIcon() {
+        return "images/spells/fireball_iconjpeg";
+    }
+
+    @Override
+    public String getOffensiveCastImage() {
+        return "images/spells/fireball.png";
+    }
+
+    @Override
     public Ability getDefensiveAbility() {
         return frostArmor;
+    }
+
+    @Override
+    public String getDefensiveIcon() {
+        return "images/spells/frost_armor_icon.jpeg";
+    }
+
+    @Override
+    public String getImage() {
+        return "images/player/mage.png";
     }
 
 }

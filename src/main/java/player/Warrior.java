@@ -22,9 +22,27 @@ public class Warrior extends PlayerClass {
         return slash;
     }
 
+    public String getOffensiveIcon() {
+        return "images/spells/slash_icon.jpeg";
+    }
+
+    @Override
+    public String getOffensiveCastImage() {
+        return "";
+    }
+
     @Override
     public Ability getDefensiveAbility() {
         return defensiveStance;
+    }
+
+    public String getDefensiveIcon() {
+        return "images/spells/defensive_stance_icon.jpeg";
+    }
+
+    @Override
+    public String getImage() {
+        return "images/player/warrior.png";
     }
 
 }

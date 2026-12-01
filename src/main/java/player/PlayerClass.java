@@ -1,5 +1,8 @@
 package player;
 
+import enemy.Boss;
+import enemy.Enemy;
+import enemy.NormalEnemy;
 import player.abilities.Ability;
 import player.equipment.*;
 
@@ -13,8 +16,10 @@ public class PlayerClass {
 
     private final String name;
     private int healthPoints;
+    private int maxHealth;
     private int damageReduction;
     private int resourcePoints;
+    private int maxResourcePoints;
     private Weapon weapon;
     private Armor armor;
     private int normalKills;
@@ -26,7 +31,9 @@ public class PlayerClass {
         this.classType = classType;
         this.name = name;
         healthPoints = 100;
+        maxHealth = 100;
         resourcePoints = 100;
+        maxResourcePoints = 100;
         damageReduction = 0;
     }
 
@@ -62,8 +69,20 @@ public class PlayerClass {
         return healthPoints;
     }
 
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
     public int getResourcePoints() {
         return resourcePoints;
+    }
+
+    public int getMaxResourcePoints() {
+        return maxResourcePoints;
+    }
+
+    public void decreaseResource(int amount) {
+        resourcePoints -= amount;
     }
 
     public Ability getOffensiveAbility() {
@@ -82,12 +101,11 @@ public class PlayerClass {
         return bossKills;
     }
 
-    public void incrementKills(String enemy) {
-        // if Enemy.NORMAL/Enemy.BOSS
-        if (enemy.equals("normal")) {
-            normalKills++;
-        } else if (enemy.equals("boss")) {
+    public void incrementKills(Enemy enemy) {
+        if (enemy instanceof Boss) {
             bossKills++;
+        } else if (enemy instanceof NormalEnemy) {
+            normalKills++;
         }
     }
 
@@ -105,6 +123,22 @@ public class PlayerClass {
 
     public ClassType getClassType() {
         return classType;
+    }
+
+    public String getImage() {
+        return null;
+    }
+
+    public String getOffensiveIcon() {
+        return null;
+    }
+
+    public String getOffensiveCastImage() {
+        return null;
+    }
+
+    public String getDefensiveIcon() {
+        return null;
     }
 
     public void setDamageReduction(int amount) {

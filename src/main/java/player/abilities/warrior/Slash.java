@@ -19,10 +19,12 @@ public class Slash extends Ability {
         maxDamage = 10;
     }
 
-    public void cast(Enemy target) {
+    public int cast(Enemy target) {
         int min = minDamage + player.getWeapon().getMinDamage();
         int max = maxDamage + player.getWeapon().getMaxDamage();
-        target.takeDamage(RandomGenerator.getDefault().nextInt(min, max + 1));
+        int damage = RandomGenerator.getDefault().nextInt(min, max + 1);
+        target.takeDamage(damage);
+        return damage;
     }
 
     public int getMaxDamage() {

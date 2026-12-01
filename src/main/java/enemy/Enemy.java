@@ -5,6 +5,7 @@ import java.util.random.RandomGenerator;
 public class Enemy {
     private String name;
     private int hp;
+    private int maxHp;
     private int level;
     private int minDamage;
     private int maxDamage;
@@ -15,6 +16,7 @@ public class Enemy {
     public Enemy(String name, int hp, int level, int minDamage, int maxDamage, double dropRate) {
         this.name = name;
         this.hp = hp;
+        maxHp = hp;
         this.level = level;
         this.maxDamage = maxDamage;
         this.minDamage = minDamage;
@@ -40,6 +42,10 @@ public class Enemy {
 
     public int getHp() {
         return hp;
+    }
+
+    public int getMaxHp() {
+        return maxHp;
     }
 
     public int getLevel() {
