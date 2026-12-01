@@ -1,20 +1,39 @@
 <!DOCTYPE html>
 <html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
 <div id="mainMenuDiv">
+<!--    <div class="runInfoDiv">-->
+<!--        <h2 class="levelText" style="visibility: hidden"></h2>-->
+<!--        <h2 class="enemiesKilledText" style="visibility: hidden"></h2>-->
+<!--    </div>-->
+<!--    <div id="createMage" class="characters" style="left: 10vw">-->
+<!--        <div id="mageInfo" class="charInfo">-->
+<!--            <h2 id="mageName" class="name"></h2>-->
+<!--            <div id="mageStatusText">-->
+<!--                <h2 id="mageHealthText" class="hpText"></h2>-->
+<!--                <h2 id="mageResourceText" class="resourceText"></h2>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <img src="images/player/mage.png" id="mageImg" class="characterImgs" alt="">-->
+<!--    </div>-->
     <button onclick="createCharacter()" id="createCharacterButton" class="mainMenuButton">Create Character</button>
-    <button onclick="start()" id="startButton" class="mainMenuButton">Start</button>
+    <input type="text" placeholder="Enter name" id="enterName" class="hidden">
+    <button onclick="start()" id="startButton" class="mainMenuButton, hidden">Start</button>
+    
 </div>
-<div id="gamePlayDiv" class="hidden">
-    <div id="runInfoDiv">
-        <h2 id="levelText" style="visibility: hidden"></h2>
-        <h2 id="enemiesKilledText" style="visibility: hidden"></h2>
+<div id="gamePlayDiv">
+    <div class="runInfoDiv">
+        <h2 class="levelText" style="visibility: hidden"></h2>
+        <h2 class="enemiesKilledText" style="visibility: hidden"></h2>
     </div>
     <div>
         <div id="playerTakeDamageDiv" class="takeDamageDiv">
             <h2 id="playerTakeDamageText" class="damageText"></h2>
         </div>
-        <div id="playerDiv" class="characters">
+        <div id="playerDiv" class="hidden">
             <div id="playerInfo" class="charInfo">
                 <h2 id="playerName" class="name"></h2>
                 <div id="playerStatusText">
@@ -22,7 +41,7 @@
                     <h2 id="playerResourceText" class="resourceText"></h2>
                 </div>
             </div>
-            <img src="images/player/mage.png" id="playerImg" class="imgs">
+            <img src="images/player/mage.png" id="playerImg" class="characterImgs" alt="">
         </div>
 
         <div id="actionsDiv">
@@ -35,422 +54,17 @@
             <h2 id="enemyTakeDamageText" class="damageText"></h2>
         </div>
 
-        <div id="enemyDiv" class="characters">
+        <div id="enemyDiv" class="hidden">
             <div id="enemyInfo" class="charInfo">
                 <h2 id="enemyName" class="name"></h2>
                 <h2 id="enemyHealthText" class="hpText"></h2>
             </div>
-            <img src="images/enemies/minotaur.png" id="enemyImg" class="imgs">
+            <img src="images/enemies/minotaur.png" id="enemyImg" class="characterImgs">
         </div>
 
     </div>
 </div>
 
-<script>
-
-    async function createCharacter() {
-
-    }
-
-    async function start() {
-        await getPlayer();
-        await getEnemy();
-        await setBackground();
-        document.querySelector("#startButton").style.visibility = "hidden";
-        const response = await fetch("/update", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"}
-        });
-        const data = await response.json();
-        document.querySelector("#levelText").textContent = `Level: ${data.level}`;
-        document.querySelector("#levelText").style.visibility = "visible";
-        document.querySelector("#enemiesKilledText").textContent = `Enemies killed: ${data.killed}`;
-        document.querySelector("#enemiesKilledText").style.visibility = "visible";
-    }
-
-    async function setBackground() {
-        const response = await fetch("/background", {
-            method: "POST",
-            headers: {"Content-Type": "text/plain"}
-        })
-        const data = await response.text();
-        document.body.style.backgroundImage = `url(${data})`;
-        document.body.style.backgroundSize = "cover";
-    }
-
-    async function update() {
-        const response = await fetch("/update", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"}
-        });
-        const data = await response.json();
-        const playerHealth = document.querySelector("#playerHealthText");
-        const playerResource = document.querySelector("#playerResourceText");
-        const enemyHealth =  document.querySelector("#enemyHealthText");
-        playerHealth.textContent = `HP: ${data.playerHealth}/${data.playerMaxHealth}`;
-        playerResource.textContent = `RP: ${data.playerResource}/${data.playerMaxResource}`;
-        enemyHealth.textContent = `HP: ${data.enemyHealth}/${data.enemyMaxHealth}`;
-    }
-
-    async function updateResource() {
-        const response = await fetch("/update", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"}
-        });
-        const data = await response.json();
-        const playerResource = document.querySelector("#playerResourceText");
-        playerResource.textContent = `RP: ${data.playerResource}/${data.playerMaxResource}`;
-    }
-
-    async function getEnemy() {
-        const response = await fetch("/enemy", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"}
-        });
-        const data = await response.json();
-        document.querySelector("#enemyName").textContent = data.enemyName;
-        document.querySelector("#enemyImg").src = data.enemyImg;
-        document.querySelector("#enemyHealthText").textContent = `HP: ${data.enemyHealth}/${data.enemyMaxHealth}`;
-    }
-
-    async function getPlayer() {
-        const response = await fetch("/player", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"}
-        });
-        const data = await response.json();
-        document.querySelector("#playerName").textContent = data.playerName;
-        document.querySelector("#playerImg").src = data.playerImg;
-        document.querySelector("#playerHealthText").textContent = `HP: ${data.playerHealth}/${data.playerMaxHealth}`;
-        document.querySelector("#playerResourceText").textContent = `RP: ${data.playerResource}/${data.playerMaxResource}`;
-    }
-
-    async function offensiveSpell() {
-        const response = await fetch("/playerAction", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({action: "offensive"})
-        });
-        const data = await response.json();
-
-        if (data.spell === "Fireball") {
-            await updateResource();
-            const spellImg = document.createElement("img");
-            spellImg.src = data.image;
-            const playerDiv = document.querySelector("#playerDiv");
-            playerDiv.appendChild(spellImg);
-            spellImg.classList.add("fireballTrigger");
-            spellImg.addEventListener("animationend", () => {
-                spellImg.classList.remove("fireballTrigger");
-                playerDiv.removeChild(spellImg);
-            });
-        }
-
-        setTimeout(() => {
-            const damageText = document.querySelector("#enemyTakeDamageText");
-            damageText.textContent = `-${data.damage}`;
-            damageText.classList.add("damageTextAnimation");
-            damageText.addEventListener("animationend", () => damageText.classList.remove("damageTextAnimation"));
-            setTimeout(() => {
-                damageText.textContent = "";
-            }, 700);
-            update();
-            setTimeout(() => enemyAttack(), 700);
-        }, 700);
-
-    }
-
-    async function defensiveSpell() {
-
-    }
-
-    async function giveUp() {
-
-    }
-
-    async function enemyAttack() {
-        const response = await fetch("/enemyAction", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-        });
-        const data = await response.json();
-        const damageText = document.querySelector("#playerTakeDamageText");
-
-        const enemyImg = document.querySelector("#enemyImg");
-        const enemyDiv = document.querySelector("#enemyDiv");
-        enemyDiv.style.zIndex = 1;
-        enemyImg.classList.add("enemyAttackTrigger");
-        enemyImg.addEventListener("animationend", () => enemyImg.classList.remove("enemyAttackTrigger"));
-
-        setTimeout(() => {
-            damageText.textContent = `-${data.damage}`;
-            damageText.classList.add("damageTextAnimation");
-            damageText.addEventListener("animationend", () => damageText.classList.remove("damageTextAnimation"));
-            update();
-            enemyDiv.style.zIndex = 0;
-            setTimeout(() => {
-                damageText.textContent = "";
-            }, 700);
-        }, 500);
-
-
-    }
-
-</script>
-
-<style>
-
-    html {
-        font-family: "Comic Sans MS",serif;
-    }
-
-    body {
-        background-image: url("images/backgrounds/windows.jpg");
-    }
-
-    #mainMenuDiv {
-        outline: 2px solid red;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin: auto;
-        width: fit-content;
-        transform: translateY(400px);
-        justify-content: space-between;
-    }
-
-    .mainMenuButton {
-        width: fit-content;
-        height: 50px;
-        font-size: 2em;
-    }
-
-    .hidden {
-        visibility: hidden;
-    }
-
-    #runInfoDiv {
-        margin: auto;
-        text-align: center;
-    }
-
-    .characters {
-        /*outline: 2px solid red;*/
-        width: 25vw;
-        height: 75vh;
-        position: fixed;
-        bottom: 10px;
-    }
-    
-
-
-    .takeDamageDiv {
-        /*outline: 2px solid red;*/
-        width: 25vw;
-        height: 10vh;
-        position: fixed;
-        top: 120px;
-    }
-
-    #playerTakeDamageDiv {
-        left: 10vw;
-    }
-
-    #enemyTakeDamageDiv {
-        right: 10vw;
-    }
-
-    .damageText {
-        text-align: center;
-        color: red;
-        text-shadow: 1px 1px black;
-        font-family: "Comic Sans MS",serif;
-        font-size: 34px;
-    }
-
-    @keyframes takeDamageAnimation {
-        0% {transform: scale(1)}
-        25% {transform: scale(1.2)}
-        50% {transform: scale(1.5)}
-        75% {transform: scale(1.2)}
-        100% {transform: scale(1)}
-    }
-
-    .damageTextAnimation {
-        animation-name: takeDamageAnimation;
-        animation-duration: 0.5s;
-        animation-timing-function: linear;
-    }
-
-    .charInfo {
-        /*outline: 2px solid blue;*/
-        width: 25vw;
-        max-height: 10vh;
-        /*height: fit-content;*/
-        position: fixed;
-    }
-
-    .name {
-        text-align: center;
-        margin: auto;
-        font-size: 34px;
-        color: black;
-        padding-left: 10px;
-        padding-right: 10px;
-        background-color: white;
-        width: fit-content;
-        top: -20px;
-        position: relative;
-    }
-
-    #playerName {
-    }
-
-    #enemyName {
-    }
-
-    .nameDiv {
-        /*outline: 2px solid black;*/
-        width: fit-content;
-        margin: auto;
-    }
-
-    .healthDiv {
-        /*outline: 5px solid yellow;*/
-        height: 10vh;
-        margin: auto;
-    }
-
-    .hpText {
-        /*float: left;*/
-        /*padding-right: 15px;*/
-    }
-
-    #playerStatusText {
-        position: relative;
-        top: -22px;
-    }
-
-    #playerHealthText {
-        float: left;
-        margin-left: 20px;
-        background-color: red;
-        padding-left: 10px;
-        padding-right: 10px;
-        color: white;
-        text-shadow: 2px 1px black;
-    }
-
-    #playerResourceText {
-        /*text-align: right;*/
-        float: right;
-        margin-right: 20px;
-        padding-left: 10px;
-        padding-right: 10px;
-        color: white;
-        text-shadow: 2px 1px black;
-        background-color: blue;
-    }
-
-    #enemyHealthText {
-        width: fit-content;
-        margin: auto;
-        text-align: center;
-        position: relative;
-        top: -2px;
-        background-color: red;
-        padding-left: 10px;
-        padding-right: 10px;
-        color: white;
-        text-shadow: 2px 1px black;
-    }
-
-    .imgs {
-        height: fit-content;
-        max-width: 25vw;
-        max-height: 60vh;
-        bottom: 5px;
-        position: fixed;
-        z-index: -1;
-    }
-
-    #playerImg {
-    }
-
-    #enemyImg {
-    }
-
-    #playerDiv {
-        left: 10vw;
-        z-index: 1;
-    }
-
-    #enemyDiv {
-        right: 10vw;
-    }
-
-
-
-    #actionsDiv {
-        display: flex;
-        flex-direction: row;
-        width: fit-content;
-        /*outline: 2px solid red;*/
-        margin: auto;
-        transform: translateY(50px);
-    }
-
-    .actionButton {
-        font-size: 24px;
-        width: 100px;
-        height: 100px;
-        margin: 5px;
-        border: none;
-        border-radius: 10px;
-    }
-
-    .actionButton:hover {
-        box-shadow: 5px 0 15px #faff2b, -5px 0 15px #faff2b;
-
-    }
-
-    #offensiveBtn {
-        background-image: url("images/spells/fireball_icon.jpeg");
-        background-size: contain;
-    }
-
-    #defensiveBtn {
-        background-image: url("images/spells/frost_armor_icon.jpeg");
-        background-size: contain;
-    }
-
-    @keyframes fireballAnimation {
-        from {transform: translateX(150px) translateY(150px) rotate(40deg)}
-        to {transform: translateX(1000px) translateY(150px) rotate(40deg)}
-    }
-
-    .fireballTrigger {
-        animation-name: fireballAnimation;
-        animation-duration: 0.7s;
-    }
-
-    @keyframes enemyAttack {
-        0% {}
-        50% {transform: translateX(-950px)}
-        100% {}
-    }
-
-    .enemyAttackTrigger {
-        height: fit-content;
-        max-width: 25vw;
-        max-height: 60vh;
-        bottom: 5px;
-        position: fixed;
-        z-index: 1;
-        animation-name: enemyAttack;
-        animation-duration: 1s;
-    }
-
-</style>
+<script src="script.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import enemy.EnemyGenerator;
 import io.javalin.Javalin;
 import player.Mage;
 import player.PlayerClass;
+import player.Warrior;
 
 import java.awt.Desktop;
 import java.net.URI;
@@ -14,6 +15,8 @@ public class App {
     private static Javalin app;
     private static PlayerClass player;
     private static Enemy enemy;
+    private static int level = 1;
+    private static int enemiesKilled = 0;
 
     @SuppressWarnings("unchecked")
     public static void main() {
@@ -24,13 +27,29 @@ public class App {
 
         player = new Mage("Martin");
 
+        app.post("/createCharacter",context -> {
+           Map<String, String> body = context.bodyAsClass(Map.class);
+           String name = body.get("name");
+           String playerClass = body.get("class");
+
+           switch (playerClass) {
+               case "mage" -> {
+                   player = new Mage(name);
+               }
+               case "warrior" -> {
+                   player = new Warrior(name);
+               }
+           }
+
+        });
+
         app.post("/player", context -> {
             context.json(postPlayer(player));
         });
 
-        app.post("/background", context -> context.result(Images.backgrounds[Main.getLevel()]));
+        app.post("/background", context -> context.result(Images.backgrounds[level]));
 
-        enemy = EnemyGenerator.create(Main.getLevel(), Main.getEnemiesKilled());
+        enemy = EnemyGenerator.create(level, enemiesKilled);
 
         app.post("/enemy", context -> {
             if (enemy != null) {
@@ -78,10 +97,9 @@ public class App {
 
         HashMap<String, String> map = new HashMap<>();
         map.put("enemyName", enemy.getName());
-        map.put("enemyImg", Images.enemies[Main.getLevel() - 1]);
+        map.put("enemyImg", Images.enemies[level - 1]);
         map.put("enemyHealth", String.valueOf(enemy.getHp()));
         map.put("enemyMaxHealth", String.valueOf(enemy.getMaxHp()));
-        System.out.println(enemy.getMaxHp());
 
         return map;
     }

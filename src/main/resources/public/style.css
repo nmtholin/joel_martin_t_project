@@ -1,0 +1,285 @@
+html {
+    font-family: "Comic Sans MS",serif;
+}
+
+body {
+    background-image: url("images/backgrounds/windows.jpg");
+    background-size: cover;
+}
+
+#mainMenuDiv {
+    /*outline: 2px solid red;*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto;
+    width: fit-content;
+    transform: translateY(400px);
+    justify-content: space-between;
+}
+
+.mainMenuButton {
+    width: fit-content;
+    height: 50px;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+#enterName {
+    height: 30px;
+    width: 215px;
+    font-size: 2em;
+    text-align: center;
+}
+
+.create {
+
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.runInfoDiv {
+    margin: auto;
+    text-align: center;
+}
+
+.characters {
+    /*outline: 2px solid red;*/
+    width: 25vw;
+    height: 75vh;
+    position: fixed;
+    bottom: 10px;
+}
+
+.takeDamageDiv {
+    /*outline: 2px solid red;*/
+    width: 25vw;
+    height: 10vh;
+    position: fixed;
+    top: 120px;
+}
+
+#playerTakeDamageDiv {
+    left: 10vw;
+}
+
+#enemyTakeDamageDiv {
+    right: 10vw;
+}
+
+.damageText {
+    text-align: center;
+    color: red;
+    text-shadow: 1px 1px black;
+    font-family: "Comic Sans MS",serif;
+    font-size: 34px;
+}
+
+@keyframes takeDamageAnimation {
+    0% {transform: scale(1)}
+    25% {transform: scale(1.2)}
+    50% {transform: scale(1.5)}
+    75% {transform: scale(1.2)}
+    100% {transform: scale(1)}
+}
+
+.damageTextAnimation {
+    animation-name: takeDamageAnimation;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+}
+
+.charInfo {
+    /*outline: 2px solid blue;*/
+    width: 25vw;
+    max-height: 10vh;
+    /*height: fit-content;*/
+    position: fixed;
+}
+
+.name {
+    text-align: center;
+    margin: auto;
+    font-size: 34px;
+    color: black;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: white;
+    width: fit-content;
+    top: -20px;
+    position: relative;
+}
+
+#playerName {
+}
+
+#enemyName {
+}
+
+.nameDiv {
+    /*outline: 2px solid black;*/
+    width: fit-content;
+    margin: auto;
+}
+
+.healthDiv {
+    /*outline: 5px solid yellow;*/
+    height: 10vh;
+    margin: auto;
+}
+
+.hpText {
+    /*float: left;*/
+    /*padding-right: 15px;*/
+}
+
+#playerStatusText {
+    position: relative;
+    top: -22px;
+}
+
+#mageStatusText {
+    position: relative;
+    top: -22px;
+}
+
+#playerHealthText {
+    float: left;
+    margin-left: 20px;
+    background-color: red;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    text-shadow: 2px 1px black;
+}
+
+#mageHealthText {
+    float: left;
+    margin-left: 20px;
+    background-color: red;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    text-shadow: 2px 1px black;
+}
+
+#playerResourceText {
+    /*text-align: right;*/
+    float: right;
+    margin-right: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    text-shadow: 2px 1px black;
+    background-color: blue;
+}
+
+#mageResourceText {
+    /*text-align: right;*/
+    float: right;
+    margin-right: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    text-shadow: 2px 1px black;
+    background-color: blue;
+}
+
+#enemyHealthText {
+    width: fit-content;
+    margin: auto;
+    text-align: center;
+    position: relative;
+    top: -2px;
+    background-color: red;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: white;
+    text-shadow: 2px 1px black;
+}
+
+.characterImgs {
+    height: fit-content;
+    max-width: 25vw;
+    max-height: 60vh;
+    bottom: 5px;
+    position: fixed;
+    z-index: -1;
+}
+
+#playerImg {
+}
+
+#enemyImg {
+}
+
+#playerDiv {
+    left: 10vw;
+    z-index: 1;
+}
+
+#enemyDiv {
+    right: 10vw;
+}
+
+#actionsDiv {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    /*outline: 2px solid red;*/
+    margin: auto;
+    transform: translateY(50px);
+}
+
+.actionButton {
+    font-size: 24px;
+    width: 100px;
+    height: 100px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+}
+
+.actionButton:hover {
+    box-shadow: 5px 0 15px #faff2b, -5px 0 15px #faff2b;
+
+}
+
+#offensiveBtn {
+    background-image: url("images/spells/fireball_icon.jpeg");
+    background-size: contain;
+}
+
+#defensiveBtn {
+    background-image: url("images/spells/frost_armor_icon.jpeg");
+    background-size: contain;
+}
+
+@keyframes fireballAnimation {
+    from {transform: translateX(150px) translateY(150px) rotate(40deg)}
+    to {transform: translateX(1000px) translateY(150px) rotate(40deg)}
+}
+
+.fireballTrigger {
+    animation-name: fireballAnimation;
+    animation-duration: 0.7s;
+}
+
+@keyframes enemyAttack {
+    0% {}
+    50% {transform: translateX(-950px)}
+    100% {}
+}
+
+.enemyAttackTrigger {
+    height: fit-content;
+    max-width: 25vw;
+    max-height: 60vh;
+    bottom: 5px;
+    position: fixed;
+    z-index: 1;
+    animation-name: enemyAttack;
+    animation-duration: 1s;
+}
