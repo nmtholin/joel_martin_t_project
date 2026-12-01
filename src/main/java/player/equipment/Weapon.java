@@ -1,5 +1,8 @@
 package player.equipment;
 
+import player.Warrior;
+import player.equipment.mage_weapons.OakStaff;
+
 public class Weapon {
     public enum WeaponType {
         MELEE, CASTER
@@ -27,6 +30,8 @@ public class Weapon {
         this.resourceIncrease = resourceIncrease;
         this.name = name;
     }
+
+    
 
     public WeaponType getWeaponType() {
         return weaponType;
