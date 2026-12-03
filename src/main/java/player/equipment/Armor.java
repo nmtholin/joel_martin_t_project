@@ -15,7 +15,6 @@ public class Armor {
     private int healthIncrease;
     private int resourceIncrease;
     private final ArmorType armorType;
-//    private final int level;
     private final Rarity rarity;
 
     public Armor(String name, ArmorType armorType, Rarity rarity) {

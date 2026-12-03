@@ -229,16 +229,25 @@ public class App {
             String potion = context.body();
 
             List<HealthPotion> healthPotionsList = player.getHealthPotions();
-            Map<HealthPotion, Integer> healthPotionMap = new HashMap<>();
-            healthPotionsList.forEach(healthPotion -> {
-                healthPotionMap.merge(healthPotion, 1, Integer::sum);
-            });
+            for (HealthPotion healthPotion : healthPotionsList) {
+                if (healthPotion.getName().equals(potion)) {
+                    healthPotion.use();
+                    // int index = healthPotionsList.indexOf(healthPotion);
+                    healthPotionsList.remove(healthPotion);
+                    break;
+                }
+            }
 
             List<ResourcePotion> resourcePotionsList = player.getResourcePotions();
-            Map<ResourcePotion, Integer> resourcePotionMap = new HashMap<>();
-            resourcePotionsList.forEach(resourcePotion -> {
-                resourcePotionMap.merge(resourcePotion, 1, Integer::sum);
-            });
+            for (ResourcePotion resourcePotion : resourcePotionsList) {
+                if (resourcePotion.getName().equals(potion)) {
+                    resourcePotion.use();
+                    resourcePotionsList.remove(resourcePotion);
+                    break;
+                }
+            }
+
+            context.json(Map.of());
         });
 
         app.post("/enemyAction", context -> {

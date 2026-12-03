@@ -329,6 +329,7 @@ async function defensiveSpell() {
 
 async function usePotion(potion) {
     await call("/usePotion", potion);
+    await updatePlayerPotions();
 }
 
 async function giveUp() {
