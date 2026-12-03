@@ -62,11 +62,11 @@ body {
 }
 
 #playerTakeDamageDiv {
-    left: 10vw;
+    left: 15vw;
 }
 
 #enemyTakeDamageDiv {
-    right: 10vw;
+    right: 15vw;
 }
 
 .damageText {
@@ -139,23 +139,7 @@ body {
     position: relative;
     top: -22px;
 }
-
-#mageStatusText {
-    position: relative;
-    top: -22px;
-}
-
 #playerHealthText {
-    float: left;
-    margin-left: 20px;
-    background-color: red;
-    padding-left: 10px;
-    padding-right: 10px;
-    color: white;
-    text-shadow: 2px 1px black;
-}
-
-#mageHealthText {
     float: left;
     margin-left: 20px;
     background-color: red;
@@ -176,15 +160,24 @@ body {
     background-color: blue;
 }
 
-#mageResourceText {
-    /*text-align: right;*/
-    float: right;
-    margin-right: 20px;
-    padding-left: 10px;
-    padding-right: 10px;
-    color: white;
-    text-shadow: 2px 1px black;
-    background-color: blue;
+#playerItemsDiv {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0.2vw;
+    bottom: 25vh;
+    background-color: mistyrose;
+    text-align: center;
+    width: 280px;
+}
+
+.itemBox {
+    border: 2px solid black;
+    padding: 5px;
+}
+
+.equipmentStat {
+    background-color: black;
 }
 
 #enemyHealthText {
@@ -216,12 +209,12 @@ body {
 }
 
 #playerDiv {
-    left: 10vw;
+    left: 15vw;
     z-index: 1;
 }
 
 #enemyDiv {
-    right: 10vw;
+    right: 15vw;
 }
 
 #actionsDiv {
@@ -258,8 +251,8 @@ body {
 }
 
 @keyframes fireballAnimation {
-    from {transform: translateX(150px) translateY(150px) rotate(40deg)}
-    to {transform: translateX(1000px) translateY(150px) rotate(40deg)}
+    from {transform: translateX(15vw) translateY(150px) rotate(40deg)}
+    to {transform: translateX(45vw) translateY(150px) rotate(40deg)}
 }
 
 .fireballTrigger {
@@ -269,7 +262,7 @@ body {
 
 @keyframes enemyAttack {
     0% {}
-    50% {transform: translateX(-950px)}
+    50% {transform: translateX(-45vw)}
     100% {}
 }
 
@@ -282,4 +275,36 @@ body {
     z-index: 1;
     animation-name: enemyAttack;
     animation-duration: 1s;
+}
+
+#lootArea {
+    background-color: gold;
+    width: 350px;
+    height: fit-content;
+    right: 17vw;
+    transform: translateY(150px);
+    position: fixed;
+    border: 5px solid burlywood;
+}
+
+#lootLabel {
+    text-align: center;
+}
+
+.items {
+    text-align: center;
+    border: 2px solid black;
+    margin-top: 2px;
+}
+
+.items:hover {
+    box-shadow: 5px 0 15px #faff2b, -5px 0 15px #faff2b;
+}
+
+.potions {
+
+}
+
+.potions:hover {
+    box-shadow: 5px 0 15px #faff2b, -5px 0 15px #faff2b;
 }

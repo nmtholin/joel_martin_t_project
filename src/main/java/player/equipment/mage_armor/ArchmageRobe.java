@@ -4,6 +4,6 @@ import player.equipment.Armor;
 
 public class ArchmageRobe extends Armor {
     public ArchmageRobe() {
-        super("Archmage's Robe",50, ArmorType.CLOTH, 3);
+        super("Archmage's Robe", ArmorType.CLOTH_HEALTH, Rarity.EPIC);
     }
 }

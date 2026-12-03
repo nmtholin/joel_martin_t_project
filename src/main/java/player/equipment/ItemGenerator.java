@@ -37,6 +37,7 @@ public class ItemGenerator {
         }
         return null;
    }
+
    public static Armor createArmor(int level, PlayerClass player) {
        switch (level) {
           case 1 -> {

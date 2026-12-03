@@ -4,6 +4,8 @@ import player.abilities.Ability;
 import player.abilities.warrior.DefensiveStance;
 import player.abilities.warrior.Slash;
 import player.equipment.Weapon;
+import player.equipment.warrior_armor.StarterWarriorArmor;
+import player.equipment.warrior_weapons.StarterMelee;
 
 public class Warrior extends PlayerClass {
 
@@ -14,6 +16,8 @@ public class Warrior extends PlayerClass {
         super(name, ClassType.WARRIOR);
         slash = new Slash(this);
         defensiveStance = new DefensiveStance(this);
+        setWeapon(new StarterMelee());
+        setArmor(new StarterWarriorArmor());
     }
 
     @Override

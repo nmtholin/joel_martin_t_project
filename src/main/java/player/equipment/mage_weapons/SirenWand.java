@@ -4,6 +4,6 @@ import player.equipment.Weapon;
 
 public class SirenWand extends Weapon {
     public SirenWand() {
-        super(24, 25, 2, WeaponType.CASTER, 0, "Siren Wand");
+        super(24, 25, 2, WeaponType.CASTER, 0, "Siren Wand", Rarity.RARE);
     }
 }

@@ -4,7 +4,6 @@ import player.equipment.Armor;
 
 public class Robe extends Armor {
     public Robe() {
-
-        super("Robe",20, ArmorType.CLOTH, 1);
+        super("Robe", ArmorType.CLOTH_HEALTH, Rarity.UNCOMMON);
     }
 }

@@ -10,7 +10,6 @@ public record Combat() {
 
     public static int enemyAttack(Enemy enemy, PlayerClass player) {
         int damage = enemy.enemyAttack();
-        System.out.printf("%s attacks %s for %d damage%n", enemy.getName(), player.getName(), damage);
         player.takeDamage(damage);
         return damage;
     }

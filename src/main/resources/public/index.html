@@ -5,29 +5,15 @@
 </head>
 <body>
 <div id="mainMenuDiv">
-<!--    <div class="runInfoDiv">-->
-<!--        <h2 class="levelText" style="visibility: hidden"></h2>-->
-<!--        <h2 class="enemiesKilledText" style="visibility: hidden"></h2>-->
-<!--    </div>-->
-<!--    <div id="createMage" class="characters" style="left: 10vw">-->
-<!--        <div id="mageInfo" class="charInfo">-->
-<!--            <h2 id="mageName" class="name"></h2>-->
-<!--            <div id="mageStatusText">-->
-<!--                <h2 id="mageHealthText" class="hpText"></h2>-->
-<!--                <h2 id="mageResourceText" class="resourceText"></h2>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        <img src="images/player/mage.png" id="mageImg" class="characterImgs" alt="">-->
-<!--    </div>-->
     <button onclick="createCharacter()" id="createCharacterButton" class="mainMenuButton">Create Character</button>
     <input type="text" placeholder="Enter name" id="enterName" class="hidden">
-    <button onclick="start()" id="startButton" class="mainMenuButton, hidden">Start</button>
-    
+    <button id="startButton" class="mainMenuButton hidden">Start</button>
+
 </div>
 <div id="gamePlayDiv">
     <div class="runInfoDiv">
-        <h2 class="levelText" style="visibility: hidden"></h2>
-        <h2 class="enemiesKilledText" style="visibility: hidden"></h2>
+        <h2 id="levelText" style="visibility: hidden"></h2>
+        <h2 id="enemiesKilledText" style="visibility: hidden"></h2>
     </div>
     <div>
         <div id="playerTakeDamageDiv" class="takeDamageDiv">
@@ -40,11 +26,31 @@
                     <h2 id="playerHealthText" class="hpText"></h2>
                     <h2 id="playerResourceText" class="resourceText"></h2>
                 </div>
+
+            </div>
+            <div id="playerItemsDiv" class="hidden">
+                <div id="armorDiv" class="itemBox">
+<!--                    <h2>Armor:</h2>-->
+                    <h2 id="armorText"></h2>
+                    <div id="armorStatsDiv">
+                        <h3 id="armorHpStatsText" class="equipmentStat" style="color: red"></h3>
+                        <h3 id="armorRpStatsText" class="equipmentStat" style="color: blue"></h3>
+                    </div>
+                </div>
+                <div id="weaponDiv" class="itemBox">
+<!--                    <h2>Weapon:</h2>-->
+                    <h2 id="weaponText"></h2>
+                    <div id="weaponStatsDiv">
+                        <h3 id="weaponDamageStatsText" class="equipmentStat" style="color: yellow"></h3>
+                        <h3 id="weaponRpStatsText" class="equipmentStat" style="color: blue"></h3>
+                    </div>
+                </div>
+                <div id="playerPotionsDiv" class="itemBox"></div>
             </div>
             <img src="images/player/mage.png" id="playerImg" class="characterImgs" alt="">
         </div>
 
-        <div id="actionsDiv">
+        <div id="actionsDiv" class="hidden">
             <button id="offensiveBtn" class="actionButton" onclick="offensiveSpell()"></button>
             <button id="defensiveBtn" class="actionButton" onclick="defensiveSpell()"></button>
             <button id="giveUpBtn" class="actionButton" onclick="giveUp()">Give up</button>
@@ -60,6 +66,11 @@
                 <h2 id="enemyHealthText" class="hpText"></h2>
             </div>
             <img src="images/enemies/minotaur.png" id="enemyImg" class="characterImgs">
+        </div>
+        <div id="lootArea" class="hidden">
+            <h2 id="lootLabel">Loot (Choose one):</h2>
+            <div id="item1" class="items"></div>
+            <div id="item2" class="items"></div>
         </div>
 
     </div>

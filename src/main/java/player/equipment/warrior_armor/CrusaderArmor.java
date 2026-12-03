@@ -4,6 +4,6 @@ import player.equipment.Armor;
 
 public class CrusaderArmor extends Armor {
     public CrusaderArmor() {
-        super("Crusader Armor",80, ArmorType.PLATE, 3);
+        super("Crusader Armor", ArmorType.PLATE_HEALTH, Rarity.EPIC);
     }
 }

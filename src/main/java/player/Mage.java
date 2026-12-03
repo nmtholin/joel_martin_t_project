@@ -4,7 +4,9 @@ import player.abilities.Ability;
 import player.abilities.mage.Fireball;
 import player.abilities.mage.FrostArmor;
 import player.equipment.Weapon;
+import player.equipment.mage_armor.StarterMageArmor;
 import player.equipment.mage_weapons.OakStaff;
+import player.equipment.mage_weapons.StarterCaster;
 
 public class Mage extends PlayerClass {
 
@@ -15,7 +17,8 @@ public class Mage extends PlayerClass {
         super(name, ClassType.MAGE);
         fireball = new Fireball(this);
         frostArmor = new FrostArmor(this);
-        setWeapon(new OakStaff());
+        setWeapon(new StarterCaster());
+        setArmor(new StarterMageArmor());
     }
 
     @Override
