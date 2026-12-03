@@ -4,6 +4,6 @@ import player.equipment.Weapon;
 
 public class InfernoWand extends Weapon {
     public InfernoWand() {
-        super(34, 35, 3, WeaponType.CASTER, 0, "Inferno Wand", Rarity.EPIC);
+        super(34, 35, 3, WeaponType.CASTER, 0, "Inferno Wand", Rarity.LEGENDARY);
     }
 }

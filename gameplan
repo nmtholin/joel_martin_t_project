@@ -21,13 +21,14 @@ classes:
 
 
 Todo List:
-Loot
-Main fortsättning
 Winning
-recover health
-bättre info prints
 
-om hinns med:
+
 Tester
 Javadoc
 
+exceptions:
+item not found
+potion not found
+enemy null
+player null
