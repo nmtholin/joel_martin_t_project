@@ -1,38 +1,33 @@
-package player.abilities.warrior;
+package player.abilities;
 
 import enemy.Enemy;
-import player.abilities.Ability;
-import player.Warrior;
-
+import player.Mage;
 import java.util.random.RandomGenerator;
 
-public class Slash extends Ability {
+public class Fireball {
 
     private final int minDamage;
     private final int maxDamage;
-    private final Warrior player;
+    private final Mage player;
+    private final int resourceCost;
 
-    public Slash(Warrior player) {
-        super("Slash", AbilityType.OFFENSIVE, 20);
+    public Fireball(Mage player) {
         this.player = player;
         minDamage = 5;
         maxDamage = 10;
+        resourceCost = 5;
     }
 
     public int cast(Enemy target) {
         int min = minDamage + player.getWeapon().getMinDamage();
         int max = maxDamage + player.getWeapon().getMaxDamage();
+        player.decreaseResource(resourceCost);
         int damage = RandomGenerator.getDefault().nextInt(min, max + 1);
         target.takeDamage(damage);
         return damage;
     }
 
-    public int getMaxDamage() {
-        return maxDamage + player.getWeapon().getMaxDamage();
+    public String getName() {
+        return "Fireball";
     }
-
-    public int getMinDamage() {
-        return minDamage + player.getWeapon().getMinDamage();
-    }
-
 }

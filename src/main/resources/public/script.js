@@ -24,7 +24,6 @@ class Elements {
     playerArmorRpIncrease = document.querySelector("#armorRpStatsText");
     playerWeapon = document.querySelector("#weaponText");
     playerWeaponDamageRange = document.querySelector("#weaponDamageStatsText");
-    playerWeaponRpIncreaseText = document.querySelector("#weaponRpStatsText");
     playerPotionsDiv = document.querySelector("#playerPotionsDiv");
 
     enemyDiv = document.querySelector("#enemyDiv");
@@ -59,9 +58,6 @@ async function createCharacter() {
     element.startButton.classList.remove("hidden");
     element.playerDiv.classList.add("characters")
     element.playerDiv.classList.remove("hidden")
-    element.enemyImg.src = "images/player/warrior.png"
-    element.enemyDiv.classList.remove("hidden");
-    element.enemyDiv.classList.add("characters")
     element.startButton.addEventListener("click", async () => {
         let name;
         if (element.enterNameBox.value !== "") {
@@ -72,10 +68,8 @@ async function createCharacter() {
         await fetch("/createCharacter", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({"name": name, "class": "mage"})
+            body: JSON.stringify({"name": name})
         });
-
-        // await call("/createCharacter", JSON.stringify({"name": name, "class": "mage"}));
 
         await start();
     });
@@ -89,6 +83,8 @@ async function start() {
     element.startButton.classList.add("hidden");
     element.actionsDiv.classList.remove("hidden");
     element.playerItemsDiv.classList.remove("hidden");
+    element.enemyDiv.classList.remove("hidden");
+    element.enemyDiv.classList.add("characters");
     element.levelText.style.visibility = "visible";
     element.enemiesKilledText.style.visibility = "visible";
     await newEnemy();
@@ -129,6 +125,7 @@ async function defeatedEnemy() {
             await call("/chosenLoot", "weapon");
             await updatePlayerWeapon();
             element.lootArea.classList.add("hidden");
+            await incrementKills();
             await newEnemy();
             await setBackground();
         });
@@ -137,6 +134,7 @@ async function defeatedEnemy() {
             await call("/chosenLoot", "armor");
             await updatePlayerArmor();
             element.lootArea.classList.add("hidden");
+            await incrementKills();
             await newEnemy();
             await setBackground();
         });
@@ -155,6 +153,7 @@ async function defeatedEnemy() {
             await call("/chosenLoot", "healthPotion");
             element.lootArea.classList.add("hidden");
             await updatePlayerPotions();
+            await incrementKills();
             await newEnemy();
             await setBackground();
         });
@@ -163,6 +162,7 @@ async function defeatedEnemy() {
             await call("/chosenLoot", "resourcePotion");
             element.lootArea.classList.add("hidden");
             await updatePlayerPotions();
+            await incrementKills();
             await newEnemy();
             await setBackground();
         });
@@ -176,8 +176,6 @@ function lootRarityColor(rarity) {
         case "uncommon":
             return "green";
         case "rare":
-            return "yellow";
-        case "epic":
             return "purple";
         case "legendary":
             return "orange";
@@ -212,6 +210,7 @@ async function updatePlayerArmor() {
     if (rpIncrease !== "0") {
         element.playerArmorRpIncrease.textContent = `+${rpIncrease} RP`;
     }
+    await updatePlayerHealth();
 }
 
 async function updatePlayerWeapon() {
@@ -220,14 +219,10 @@ async function updatePlayerWeapon() {
     element.playerWeapon.style.backgroundColor = lootRarityColor(data.rarity);
     const minDamage = data.minDamage;
     const maxDamage = data.maxDamage;
-    const rpIncrease = data.resourceIncrease;
     if (minDamage === maxDamage) {
         element.playerWeaponDamageRange.textContent = `+${minDamage} DMG`;
     } else {
         element.playerWeaponDamageRange.textContent = `+${minDamage}-${maxDamage} DMG`;
-    }
-    if (rpIncrease !== "0" && rpIncrease !== "null") {
-        element.playerWeaponRpIncreaseText.textContent = `+${rpIncrease} RP`;
     }
 }
 
@@ -283,7 +278,8 @@ async function newEnemy() {
 }
 
 async function incrementKills() {
-    const data = await call("/incrementKills");
+    await call("/incrementKills");
+    await updateRunInfo();
 }
 
 async function getPlayer() {
@@ -323,12 +319,10 @@ async function offensiveSpell() {
 
 }
 
-async function defensiveSpell() {
-
-}
-
 async function usePotion(potion) {
     await call("/usePotion", potion);
+    await updatePlayerHealth();
+    await updateResource();
     await updatePlayerPotions();
 }
 
@@ -359,7 +353,6 @@ async function enemyAttack() {
     } else {
         element.enemyHealthText.textContent = "Dead";
         await defeatedEnemy();
-        await incrementKills();
         await updateRunInfo();
     }
 }

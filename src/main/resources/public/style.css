@@ -8,7 +8,6 @@ body {
 }
 
 #mainMenuDiv {
-    /*outline: 2px solid red;*/
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -46,7 +45,6 @@ body {
 }
 
 .characters {
-    /*outline: 2px solid red;*/
     width: 25vw;
     height: 75vh;
     position: fixed;
@@ -54,7 +52,6 @@ body {
 }
 
 .takeDamageDiv {
-    /*outline: 2px solid red;*/
     width: 25vw;
     height: 10vh;
     position: fixed;
@@ -92,10 +89,8 @@ body {
 }
 
 .charInfo {
-    /*outline: 2px solid blue;*/
     width: 25vw;
     max-height: 10vh;
-    /*height: fit-content;*/
     position: fixed;
 }
 
@@ -112,27 +107,14 @@ body {
     position: relative;
 }
 
-#playerName {
-}
-
-#enemyName {
-}
-
 .nameDiv {
-    /*outline: 2px solid black;*/
     width: fit-content;
     margin: auto;
 }
 
 .healthDiv {
-    /*outline: 5px solid yellow;*/
     height: 10vh;
     margin: auto;
-}
-
-.hpText {
-    /*float: left;*/
-    /*padding-right: 15px;*/
 }
 
 #playerStatusText {
@@ -202,12 +184,6 @@ body {
     z-index: -1;
 }
 
-#playerImg {
-}
-
-#enemyImg {
-}
-
 #playerDiv {
     left: 15vw;
     z-index: 1;
@@ -242,11 +218,6 @@ body {
 
 #offensiveBtn {
     background-image: url("images/spells/fireball_icon.jpeg");
-    background-size: contain;
-}
-
-#defensiveBtn {
-    background-image: url("images/spells/frost_armor_icon.jpeg");
     background-size: contain;
 }
 

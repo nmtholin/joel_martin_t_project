@@ -1,62 +1,57 @@
 package player.equipment;
-
-import player.PlayerClass;
-import player.equipment.mage_armor.ArchmageRobe;
-import player.equipment.mage_armor.MageArmor;
-import player.equipment.mage_armor.Robe;
-import player.equipment.mage_weapons.InfernoWand;
-import player.equipment.mage_weapons.OakStaff;
-import player.equipment.mage_weapons.SirenWand;
-import player.equipment.warrior_armor.CrusaderArmor;
-import player.equipment.warrior_armor.ElvenMail;
-import player.equipment.warrior_armor.PlateArmor;
-import player.equipment.warrior_weapons.Broadsword;
-import player.equipment.warrior_weapons.ExecutionersAxe;
-import player.equipment.warrior_weapons.Zweihander;
+import java.util.random.RandomGenerator;
 
 public class ItemGenerator {
 
 
-   public static Weapon createWeapon(int level, PlayerClass player) {
-        switch (level) {
-            case 1 ->  {
-                if (player.getClassType().name().equals("MAGE")) {
-                    return new OakStaff();
-                } else return new Broadsword();
-            }
-            case 2 -> {
-                if (player.getClassType().name().equals("MAGE")) {
-                   return new SirenWand();
-                } else return new ExecutionersAxe();
-            }
-            case 3 -> {
-                if (player.getClassType().name().equals("MAGE")) {
-                    return new InfernoWand();
-                } else return new Zweihander();
+    public static Weapon createWeapon(int level) {
+        Weapon.Rarity rarity;
+        int random = RandomGenerator.getDefault().nextInt(0, 20);
+        if (random == 20) {
+            rarity = Weapon.Rarity.LEGENDARY;
+        } else {
+            switch (level) {
+                case 1 -> {
+                    rarity = Weapon.Rarity.UNCOMMON;
+                }
+                case 2 -> {
+                    rarity = Weapon.Rarity.RARE;
+                }
+                default -> {
+                    rarity = Weapon.Rarity.LEGENDARY;
+                }
             }
         }
-        return null;
-   }
+        return new Weapon(rarity);
+    }
 
-   public static Armor createArmor(int level, PlayerClass player) {
-       switch (level) {
-          case 1 -> {
-              if (player.getClassType().name().equals("MAGE")) {
-                  return new Robe();
-              } else return new PlateArmor();
-          }
-          case 2 -> {
-              if (player.getClassType().name().equals("MAGE")) {
-                  return new MageArmor();
-              } else return new ElvenMail();
-          }
-          case 3 -> {
-              if (player.getClassType().name().equals("MAGE")) {
-                  return new ArchmageRobe();
-              } else return new CrusaderArmor();
-          }
-       }
-       return null;
-   }
+    public static Armor createArmor(int level) {
+
+        int random = RandomGenerator.getDefault().nextInt(0, 20);
+
+        Armor.ArmorType type;
+        Armor.Rarity rarity;
+
+        if (random < 10) {
+            type = Armor.ArmorType.HEALTH;
+        } else if (random < 20) {
+            type = Armor.ArmorType.RESOURCE;
+        } else {
+            type = Armor.ArmorType.LEGENDARY;
+        }
+
+        switch (level) {
+            case 1 -> {
+                rarity = Armor.Rarity.UNCOMMON;
+            }
+            case 2 -> {
+                rarity = Armor.Rarity.RARE;
+            }
+            default -> {
+                rarity = Armor.Rarity.LEGENDARY;
+            }
+        }
+        return new Armor(type, rarity);
+    }
 
 }

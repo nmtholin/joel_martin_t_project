@@ -1,34 +1,22 @@
 package player;
 
-import player.abilities.Ability;
-import player.abilities.mage.Fireball;
-import player.abilities.mage.FrostArmor;
+import player.abilities.Fireball;
+import player.equipment.Armor;
 import player.equipment.Weapon;
-import player.equipment.mage_armor.StarterMageArmor;
-import player.equipment.mage_weapons.OakStaff;
-import player.equipment.mage_weapons.StarterCaster;
 
 public class Mage extends PlayerClass {
 
     private final Fireball fireball;
-    private final FrostArmor frostArmor;
 
     public Mage(String name) {
-        super(name, ClassType.MAGE);
+        super(name);
         fireball = new Fireball(this);
-        frostArmor = new FrostArmor(this);
-        setWeapon(new StarterCaster());
-        setArmor(new StarterMageArmor());
+        setWeapon(new Weapon(Weapon.Rarity.COMMON));
+        setArmor(new Armor(Armor.ArmorType.HEALTH, Armor.Rarity.COMMON));
     }
 
-    @Override
-    public Ability getOffensiveAbility() {
+    public Fireball getFireball() {
         return fireball;
-    }
-
-    @Override
-    public String getOffensiveIcon() {
-        return "images/spells/fireball_iconjpeg";
     }
 
     @Override
@@ -36,15 +24,6 @@ public class Mage extends PlayerClass {
         return "images/spells/fireball.png";
     }
 
-    @Override
-    public Ability getDefensiveAbility() {
-        return frostArmor;
-    }
-
-    @Override
-    public String getDefensiveIcon() {
-        return "images/spells/frost_armor_icon.jpeg";
-    }
 
     @Override
     public String getImage() {

@@ -2,39 +2,52 @@ package player.equipment;
 
 public class Weapon {
 
-    public enum WeaponType {
-        MELEE, CASTER
-    }
-
     public enum Rarity {
-        COMMON, UNCOMMON, RARE, EPIC, LEGENDARY
+        COMMON, UNCOMMON, RARE, LEGENDARY
     }
 
-    private final int minDamage;
-    private final int maxDamage;
-    private final int level;
-    private final WeaponType weaponType;
-    private final int resourceIncrease;
-    private final String name;
-    private final Rarity rarity;
+    private int minDamage;
+    private int maxDamage;
+    private String name;
+    private Rarity rarity;
 
 
-    public Weapon(int minDamage, int maxDamage, int level, WeaponType weaponType, int resourceIncrease, String name, Rarity rarity) {
-        this.minDamage = minDamage;
-        this.maxDamage = maxDamage;
-        this.level = level;
-        this.weaponType = weaponType;
-        this.resourceIncrease = resourceIncrease;
-        this.name = name;
+//    public Weapon(int minDamage, int maxDamage, String name, Rarity rarity) {
+//        this.minDamage = minDamage;
+//        this.maxDamage = maxDamage;
+//        this.name = name;
+//        this.rarity = rarity;
+//    }
+
+    public Weapon(Rarity rarity) {
         this.rarity = rarity;
-    }
-
-    public WeaponType getWeaponType() {
-        return weaponType;
-    }
-
-    public int getLevel() {
-        return level;
+        switch (rarity) {
+            case COMMON -> {
+                name = "Basic Wand";
+                minDamage = 9;
+                maxDamage = 9;
+            }
+            case UNCOMMON -> {
+                name = "Oak Staff";
+                minDamage = 17;
+                maxDamage = 18;
+            }
+            case RARE -> {
+                name = "Siren Wand";
+                minDamage = 24;
+                maxDamage = 25;
+            }
+            case LEGENDARY -> {
+                name = "Inferno Wand";
+                minDamage = 34;
+                maxDamage = 35;
+            }
+            default -> {
+                name = "Undefined";
+                minDamage = 1000;
+                maxDamage = 2000;
+            }
+        }
     }
 
     public int getMinDamage() {
@@ -43,10 +56,6 @@ public class Weapon {
 
     public int getMaxDamage() {
         return maxDamage;
-    }
-
-    public int getResourceIncrease() {
-        return resourceIncrease;
     }
 
     public String getName() { return name; }
