@@ -6,18 +6,11 @@ public class Weapon {
         COMMON, UNCOMMON, RARE, LEGENDARY
     }
 
-    private int minDamage;
-    private int maxDamage;
-    private String name;
-    private Rarity rarity;
+    private final int minDamage;
+    private final int maxDamage;
+    private final String name;
+    private final Rarity rarity;
 
-
-//    public Weapon(int minDamage, int maxDamage, String name, Rarity rarity) {
-//        this.minDamage = minDamage;
-//        this.maxDamage = maxDamage;
-//        this.name = name;
-//        this.rarity = rarity;
-//    }
 
     public Weapon(Rarity rarity) {
         this.rarity = rarity;
@@ -30,20 +23,20 @@ public class Weapon {
             case UNCOMMON -> {
                 name = "Oak Staff";
                 minDamage = 17;
-                maxDamage = 18;
+                maxDamage = 22;
             }
             case RARE -> {
                 name = "Siren Wand";
-                minDamage = 24;
-                maxDamage = 25;
+                minDamage = 27;
+                maxDamage = 32;
             }
             case LEGENDARY -> {
                 name = "Inferno Wand";
-                minDamage = 34;
-                maxDamage = 35;
+                minDamage = 37;
+                maxDamage = 42;
             }
             default -> {
-                name = "Undefined";
+                name = "Game Breaker";
                 minDamage = 1000;
                 maxDamage = 2000;
             }

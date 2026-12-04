@@ -10,37 +10,41 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class PlayerClass {
+public class Player {
 
     private final String name;
     private int healthPoints;
     private int maxHealth;
+    private final int startMaxHealth;
     private int resourcePoints;
     private int maxResourcePoints;
+    private final int startMaxResource;
     private Weapon weapon;
     private Armor armor;
     private int normalKills;
     private int bossKills;
-    private List<HealthPotion> healthPotions;
-    private List<ResourcePotion> resourcePotions;
+    private final List<HealthPotion> healthPotions;
+    private final List<ResourcePotion> resourcePotions;
 
-    public PlayerClass(String name) {
+    public Player(String name) {
         Objects.requireNonNull(name);
         this.name = name;
         healthPoints = 100;
         maxHealth = 100;
+        startMaxHealth = 100;
         resourcePoints = 100;
         maxResourcePoints = 100;
+        startMaxResource = 100;
         healthPotions = new ArrayList<>();
         resourcePotions = new ArrayList<>();
     }
 
     public void restoreHealth(int amount) {
-        healthPoints = Math.max(maxHealth, healthPoints + amount);
+        healthPoints = Math.min(maxHealth, healthPoints + amount);
     }
 
     public void restoreResource(int amount) {
-        resourcePoints = Math.max(maxResourcePoints, resourcePoints + amount);
+        resourcePoints = Math.min(maxResourcePoints, resourcePoints + amount);
     }
 
     public void takeDamage(int damage) {
@@ -105,7 +109,8 @@ public class PlayerClass {
 
     public void setArmor(Armor armor) {
         this.armor = armor;
-        maxHealth += armor.getHealthIncrease();
+        maxHealth = startMaxHealth + armor.getHealthIncrease();
+        maxResourcePoints = startMaxResource + armor.getResourceIncrease();
     }
 
     public String getImage() {

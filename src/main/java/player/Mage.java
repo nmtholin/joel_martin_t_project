@@ -4,7 +4,7 @@ import player.abilities.Fireball;
 import player.equipment.Armor;
 import player.equipment.Weapon;
 
-public class Mage extends PlayerClass {
+public class Mage extends Player {
 
     private final Fireball fireball;
 
@@ -12,7 +12,7 @@ public class Mage extends PlayerClass {
         super(name);
         fireball = new Fireball(this);
         setWeapon(new Weapon(Weapon.Rarity.COMMON));
-        setArmor(new Armor(Armor.ArmorType.HEALTH, Armor.Rarity.COMMON));
+        setArmor(new Armor(Armor.Rarity.COMMON));
     }
 
     public Fireball getFireball() {

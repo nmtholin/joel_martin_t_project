@@ -48,8 +48,8 @@
         </div>
 
         <div id="actionsDiv" class="hidden">
-            <button id="offensiveBtn" class="actionButton" onclick="offensiveSpell()"></button>
-            <button id="giveUpBtn" class="actionButton" onclick="giveUp()">Give up</button>
+            <button id="offensiveButton" class="actionButton" onclick="offensiveSpell()"></button>
+            <button id="giveUpButton" class="actionButton" onclick="giveUp()">Give up</button>
         </div>
 
         <div id="enemyTakeDamageDiv" class="takeDamageDiv">
@@ -70,6 +70,12 @@
         </div>
 
     </div>
+</div>
+
+<div id="gameOverDiv" class="hidden">
+    <h1 id="gameOverResultText"></h1>
+    <h2 id="finalNormalKillsText" class="finalKillsText"></h2>
+    <h2 id="finalBossKillsText" class="finalKillsText"></h2>
 </div>
 
 <script src="script.js"></script>

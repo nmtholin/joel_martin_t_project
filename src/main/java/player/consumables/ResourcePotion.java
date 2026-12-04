@@ -1,6 +1,6 @@
 package player.consumables;
 
-import player.PlayerClass;
+import player.Player;
 
 public class ResourcePotion implements Consumable {
 
@@ -9,26 +9,26 @@ public class ResourcePotion implements Consumable {
     }
 
     private int restoreAmount;
-    private PlayerClass player;
+    private Player player;
     private String name;
 
-    public ResourcePotion(ResourcePotionType type, PlayerClass player) {
+    public ResourcePotion(ResourcePotionType type, Player player) {
         this.player = player;
         switch (type) {
             case LESSER -> {
-                restoreAmount = 20;
+                restoreAmount = 30;
                 name = "Lesser Resource Potion";
             }
             case STANDARD -> {
-                restoreAmount = 30;
+                restoreAmount = 40;
                 name = "Standard Resource Potion";
             }
             case GREATER -> {
-                restoreAmount = 40;
+                restoreAmount = 50;
                 name = "Greater Resource Potion";
             }
             case MAJOR -> {
-                restoreAmount = 50;
+                restoreAmount = 60;
                 name = "Major Resource Potion";
             }
         }
@@ -37,19 +37,19 @@ public class ResourcePotion implements Consumable {
     public ResourcePotion(ResourcePotionType type) {
         switch (type) {
             case LESSER -> {
-                restoreAmount = 20;
+                restoreAmount = 30;
                 name = "Lesser Resource Potion";
             }
             case STANDARD -> {
-                restoreAmount = 30;
+                restoreAmount = 40;
                 name = "Standard Resource Potion";
             }
             case GREATER -> {
-                restoreAmount = 40;
+                restoreAmount = 50;
                 name = "Greater Resource Potion";
             }
             case MAJOR -> {
-                restoreAmount = 50;
+                restoreAmount = 60;
                 name = "Major Resource Potion";
             }
         }

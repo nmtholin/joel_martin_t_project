@@ -2,21 +2,16 @@ package player.equipment;
 
 public class Armor {
 
-
-    public enum ArmorType {
-        HEALTH, RESOURCE, LEGENDARY
-    }
-
     public enum Rarity {
         COMMON, UNCOMMON, RARE, LEGENDARY
     }
 
-    private String name;
-    private int healthIncrease;
-    private int resourceIncrease;
+    private final String name;
+    private final int healthIncrease;
+    private final int resourceIncrease;
     private final Rarity rarity;
 
-    public Armor(ArmorType armorType, Rarity rarity) {
+    public Armor(Rarity rarity) {
         this.rarity = rarity;
         switch (rarity) {
             case COMMON -> {
@@ -26,34 +21,23 @@ public class Armor {
             }
             case UNCOMMON -> {
                 name = "Robe";
-                switch (armorType) {
-                    case HEALTH -> {
-                        healthIncrease = 20;
-                        resourceIncrease = 0;
-                    }
-                    case RESOURCE -> {
-                        healthIncrease = 0;
-                        resourceIncrease = 20;
-                    }
-                }
+                healthIncrease = 30;
+                resourceIncrease = 0;
             }
             case RARE -> {
                 name = "Mage Armor";
-                switch (armorType) {
-                    case HEALTH -> {
-                        healthIncrease = 35;
-                        resourceIncrease = 0;
-                    }
-                    case RESOURCE -> {
-                        healthIncrease = 0;
-                        resourceIncrease = 35;
-                    }
-                }
+                healthIncrease = 50;
+                resourceIncrease = 0;
             }
             case LEGENDARY -> {
                 name = "Archmage Robe";
                 healthIncrease = 80;
                 resourceIncrease = 80;
+            }
+            default -> {
+                name = "Impossible Armor";
+                healthIncrease = 1000;
+                resourceIncrease = 1000;
             }
         }
     }

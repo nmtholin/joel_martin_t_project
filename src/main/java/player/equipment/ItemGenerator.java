@@ -3,11 +3,13 @@ import java.util.random.RandomGenerator;
 
 public class ItemGenerator {
 
-
     public static Weapon createWeapon(int level) {
+
         Weapon.Rarity rarity;
-        int random = RandomGenerator.getDefault().nextInt(0, 20);
-        if (random == 20) {
+
+        int random = RandomGenerator.getDefault().nextInt(0, 21);
+
+        if (random >= 18) {
             rarity = Weapon.Rarity.LEGENDARY;
         } else {
             switch (level) {
@@ -22,23 +24,15 @@ public class ItemGenerator {
                 }
             }
         }
+
         return new Weapon(rarity);
     }
 
     public static Armor createArmor(int level) {
 
-        int random = RandomGenerator.getDefault().nextInt(0, 20);
+        int random = RandomGenerator.getDefault().nextInt(0, 21);
 
-        Armor.ArmorType type;
         Armor.Rarity rarity;
-
-        if (random < 10) {
-            type = Armor.ArmorType.HEALTH;
-        } else if (random < 20) {
-            type = Armor.ArmorType.RESOURCE;
-        } else {
-            type = Armor.ArmorType.LEGENDARY;
-        }
 
         switch (level) {
             case 1 -> {
@@ -51,7 +45,12 @@ public class ItemGenerator {
                 rarity = Armor.Rarity.LEGENDARY;
             }
         }
-        return new Armor(type, rarity);
+
+        if (random >= 18) {
+            rarity = Armor.Rarity.LEGENDARY;
+        }
+
+        return new Armor(rarity);
     }
 
 }

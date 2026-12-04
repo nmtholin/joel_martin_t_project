@@ -1,6 +1,6 @@
 package player.consumables;
 
-import player.PlayerClass;
+import player.Player;
 
 public class HealthPotion implements Consumable {
 
@@ -9,26 +9,26 @@ public class HealthPotion implements Consumable {
     }
 
     private int restoreAmount;
-    private PlayerClass player;
+    private Player player;
     private String name;
 
-    public HealthPotion(HealthPotionType type, PlayerClass player) {
+    public HealthPotion(HealthPotionType type, Player player) {
         this.player = player;
         switch (type) {
             case LESSER -> {
-                restoreAmount = 20;
+                restoreAmount = 30;
                 name = "Lesser Health Potion";
             }
             case STANDARD -> {
-                restoreAmount = 30;
+                restoreAmount = 40;
                 name = "Standard Health Potion";
             }
             case GREATER -> {
-                restoreAmount = 40;
+                restoreAmount = 50;
                 name = "Greater Health Potion";
             }
             case MAJOR -> {
-                restoreAmount = 50;
+                restoreAmount = 60;
                 name = "Major Health Potion";
             }
         }
@@ -37,19 +37,19 @@ public class HealthPotion implements Consumable {
     public HealthPotion(HealthPotionType type) {
         switch (type) {
             case LESSER -> {
-                restoreAmount = 20;
+                restoreAmount = 30;
                 name = "Lesser Health Potion";
             }
             case STANDARD -> {
-                restoreAmount = 30;
+                restoreAmount = 40;
                 name = "Standard Health Potion";
             }
             case GREATER -> {
-                restoreAmount = 40;
+                restoreAmount = 50;
                 name = "Greater Health Potion";
             }
             case MAJOR -> {
-                restoreAmount = 50;
+                restoreAmount = 60;
                 name = "Major Health Potion";
             }
         }

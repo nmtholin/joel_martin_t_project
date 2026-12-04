@@ -17,7 +17,7 @@ public record BossNameGenerator() {
                                               ", Slayer of Noobs", ", Slayer of Gods"};
 
     private static final String[] names = {"Joel", "Martin", "Johan", "Ilias",
-                                           "Gustav", "David", "Stefan", "Sammie",
+                                           "Båt", "David", "Stefan", "Sammie",
                                            "Pöta", "Emma", "Poornima", "Arisa",
                                            "Brian", "Hampus", "Nahid"};
 

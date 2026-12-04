@@ -17,6 +17,7 @@ class Elements {
     playerResourceText = document.querySelector("#playerResourceText");
     playerTakeDamageText = document.querySelector("#playerTakeDamageText");
     actionsDiv = document.querySelector("#actionsDiv");
+    offensiveButton = document.querySelector("#offensiveButton");
 
     playerItemsDiv = document.querySelector("#playerItemsDiv");
     playerArmor = document.querySelector("#armorText");
@@ -36,6 +37,11 @@ class Elements {
     lootLabel = document.querySelector("#lootLabel");
     item1 = document.querySelector("#item1");
     item2 = document.querySelector("#item2");
+
+    gameOverDiv = document.querySelector("#gameOverDiv");
+    gameOverResultText = document.querySelector("#gameOverResultText");
+    finalNormalKillsText = document.querySelector("#finalNormalKillsText");
+    finalBossKillsText = document.querySelector("#finalBossKillsText");
 }
 
 const element = new Elements();
@@ -108,65 +114,93 @@ async function update() {
 
 async function defeatedEnemy() {
     const killData = await call("/updateRunInfo");
-    const lootData = await call("/loot");
-
     if (killData.kills === "3") {
-        const weapon = lootData.weapon;
-        element.item1.textContent = `${weapon.name}: ${weapon.minDamage} - ${weapon.maxDamage} damage`;
-        element.item1.style.backgroundColor = lootRarityColor(weapon.rarity);
-
-        const armor = lootData.armor;
-        element.item2.textContent = `${armor.name}: +${armor.healthIncrease} HP`;
-        element.item2.style.backgroundColor = lootRarityColor(armor.rarity);
-
-        element.lootArea.classList.remove("hidden");
-
-        element.item1.addEventListener("click", async () => {
-            await call("/chosenLoot", "weapon");
-            await updatePlayerWeapon();
-            element.lootArea.classList.add("hidden");
-            await incrementKills();
-            await newEnemy();
-            await setBackground();
-        });
-
-        element.item2.addEventListener("click", async () => {
-            await call("/chosenLoot", "armor");
-            await updatePlayerArmor();
-            element.lootArea.classList.add("hidden");
-            await incrementKills();
-            await newEnemy();
-            await setBackground();
-        });
+        await lootDropEquipment();
     } else {
-        const healthPotion = lootData.healthPotion;
-        element.item1.textContent = `${healthPotion.name}(+${healthPotion.restoreAmount} HP)`;
-        element.item1.style.backgroundColor = "red";
-
-        const resourcePotion = lootData.resourcePotion;
-        element.item2.textContent = `${resourcePotion.name}(+${resourcePotion.restoreAmount} RP)`;
-        element.item2.style.backgroundColor = "blue";
-
-        element.lootArea.classList.remove("hidden");
-
-        element.item1.addEventListener("click", async () => {
-            await call("/chosenLoot", "healthPotion");
-            element.lootArea.classList.add("hidden");
-            await updatePlayerPotions();
-            await incrementKills();
-            await newEnemy();
-            await setBackground();
-        });
-
-        element.item2.addEventListener("click", async () => {
-            await call("/chosenLoot", "resourcePotion");
-            element.lootArea.classList.add("hidden");
-            await updatePlayerPotions();
-            await incrementKills();
-            await newEnemy();
-            await setBackground();
-        });
+        const random1 = Math.random() * 10;
+        if (random1 >= 8) {
+            await lootDropEquipment();
+        } else {
+            await lootDropPotion();
+        }
     }
+}
+
+async function lootDropEquipment() {
+    const lootData = await call("/loot", "equipment");
+    const weapon = lootData.weapon;
+    element.item1.textContent = `${weapon.name}: ${weapon.minDamage} - ${weapon.maxDamage} damage`;
+    element.item1.style.backgroundColor = lootRarityColor(weapon.rarity);
+
+    const armor = lootData.armor;
+    element.item2.textContent = `${armor.name}: +${armor.healthIncrease} HP`;
+    if (armor.rarity === "legendary") {
+        element.item2.textContent = `${armor.name}: +${armor.healthIncrease} HP, +${armor.resourceIncrease} RP`;
+    }
+
+    element.item2.style.backgroundColor = lootRarityColor(armor.rarity);
+
+    element.lootArea.classList.remove("hidden");
+    lootListeners(["weapon", weapon.rarity.toLocaleUpperCase()], ["armor", armor.rarity.toLocaleUpperCase()]);
+}
+
+async function lootDropPotion() {
+    const lootData = await call("/loot", "potion");
+    const healthPotion = lootData.healthPotion;
+    element.item1.textContent = `${healthPotion.name}(+${healthPotion.restoreAmount} HP)`;
+    element.item1.style.backgroundColor = "red";
+
+    const resourcePotion = lootData.resourcePotion;
+    element.item2.textContent = `${resourcePotion.name}(+${resourcePotion.restoreAmount} RP)`;
+    element.item2.style.backgroundColor = "blue";
+
+    element.lootArea.classList.remove("hidden");
+    lootListeners("healthPotion", "resourcePotion");
+}
+
+function lootListeners(itemChoice1, itemChoice2) {
+    const removeListeners = () => {
+        element.item1.removeEventListener("click", onItem1Click);
+        element.item2.removeEventListener("click", onItem2Click);
+    };
+
+    const onItem1Click = async () => {
+        removeListeners();
+        await chooseLoot(itemChoice1);
+    }
+
+    const onItem2Click = async () => {
+        removeListeners();
+        await chooseLoot(itemChoice2);
+    }
+
+    element.item1.addEventListener("click", onItem1Click);
+    element.item2.addEventListener("click", onItem2Click);
+
+}
+
+async function chooseLoot(chosenLoot) {
+    await call("/chosenLoot", chosenLoot);
+    // switch (chosenLoot) {
+    //     case "weapon":
+    //         await updatePlayerWeapon();
+    //         break;
+    //     case "armor":
+    //         await updatePlayerArmor();
+    //         break;
+    //     case "healthPotion":
+    //     case "resourcePotion":
+    //         await updatePlayerPotions();
+    //         break;
+    // }
+    element.lootArea.classList.add("hidden");
+
+    await updatePlayerPotions();
+    await updatePlayerArmor();
+    await updatePlayerWeapon();
+    await incrementKills();
+    await newEnemy();
+    await setBackground();
 }
 
 function lootRarityColor(rarity) {
@@ -189,7 +223,7 @@ async function updatePlayerHealth() {
     element.playerHealthText.textContent = `HP ${data.currentHealth}/${data.maxHealth}`
     if (data.isAlive === "false") {
         playerAlive = false;
-        // todo add death logic
+        checkPlayerAlive();
     }
 }
 
@@ -228,16 +262,16 @@ async function updatePlayerWeapon() {
 
 async function updatePlayerPotions() {
     const data = await call("/updatePlayerPotions");
-    const container = element.playerPotionsDiv;
+    const potionsDiv = element.playerPotionsDiv;
 
-    container.replaceChildren();
+    potionsDiv.replaceChildren();
 
     for (const [name, amount] of Object.entries(data.healthPotions ?? {})) {
         const potionText = document.createElement("h3");
         potionText.textContent = `${name} x${amount}`;
         potionText.style.backgroundColor = "red";
         potionText.classList.add("potions");
-        container.appendChild(potionText);
+        potionsDiv.appendChild(potionText);
         potionText.addEventListener("click", async () => {
             await usePotion(name);
         });
@@ -248,7 +282,7 @@ async function updatePlayerPotions() {
         potionText.textContent = `${name} x${amount}`;
         potionText.style.backgroundColor = "blue";
         potionText.classList.add("potions");
-        container.appendChild(potionText);
+        potionsDiv.appendChild(potionText);
         potionText.addEventListener("click", async () => {
             await usePotion(name);
         });
@@ -275,6 +309,8 @@ async function newEnemy() {
     element.enemyImg.src = data.enemyImg;
     element.enemyHealthText.textContent = `HP: ${data.enemyHealth}/${data.enemyMaxHealth}`;
     enemyAlive = true;
+    await updatePlayerHealth();
+    await updateResource();
 }
 
 async function incrementKills() {
@@ -291,19 +327,19 @@ async function getPlayer() {
 }
 
 async function offensiveSpell() {
-    const data = await call("/playerAction", JSON.stringify({action: "offensive"}))
+    const data = await call("/playerAction", JSON.stringify({action: "offensive"}));
 
-    if (data.spell === "Fireball") {
-        await updateResource();
-        const spellImg = document.createElement("img");
-        spellImg.src = data.image;
-        element.playerDiv.appendChild(spellImg);
-        spellImg.classList.add("fireballTrigger");
-        spellImg.addEventListener("animationend", () => {
-            spellImg.classList.remove("fireballTrigger");
-            element.playerDiv.removeChild(spellImg);
-        });
-    }
+    element.offensiveButton.classList.add("hidden");
+
+    await updateResource();
+    const spellImg = document.createElement("img");
+    spellImg.src = data.image;
+    element.playerDiv.appendChild(spellImg);
+    spellImg.classList.add("fireballTrigger");
+    spellImg.addEventListener("animationend", () => {
+        spellImg.classList.remove("fireballTrigger");
+        element.playerDiv.removeChild(spellImg);
+    });
 
     setTimeout(() => {
         element.enemyTakeDamageText.textContent = `-${data.damage}`;
@@ -317,6 +353,10 @@ async function offensiveSpell() {
         setTimeout(() => enemyAttack(), 700);
     }, 700);
 
+    setTimeout(() => {
+        element.offensiveButton.classList.remove("hidden");
+    }, 2600)
+
 }
 
 async function usePotion(potion) {
@@ -327,7 +367,17 @@ async function usePotion(potion) {
 }
 
 async function giveUp() {
+    playerAlive = false;
 
+    checkPlayerAlive();
+}
+
+function checkPlayerAlive() {
+    if (!playerAlive) {
+        element.gameOverResultText.textContent = "You Died...";
+        element.gameOverDiv.style.backgroundColor = "red";
+        element.gameOverDiv.classList.remove("hidden");
+    }
 }
 
 async function enemyAttack() {
@@ -353,6 +403,5 @@ async function enemyAttack() {
     } else {
         element.enemyHealthText.textContent = "Dead";
         await defeatedEnemy();
-        await updateRunInfo();
     }
 }
