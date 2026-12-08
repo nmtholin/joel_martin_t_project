@@ -4,3 +4,4 @@ target/
 .DS_Store
 .mvn
 *.swp
+dependency-reduced-pom.xml
