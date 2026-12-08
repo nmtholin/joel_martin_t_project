@@ -2,6 +2,10 @@ package enemy;
 
 import java.util.random.RandomGenerator;
 
+/**
+ * Generates random boss names using predefined names,
+ * prefixes and suffixes.
+ */
 public record BossNameGenerator() {
 
     private static final String[] prefixes = {"King ", "Queen ", "Prince ", "Princess ", "Old ", "Smelly ", "Stupid ",
@@ -21,6 +25,11 @@ public record BossNameGenerator() {
                                            "Pöta", "Emma", "Poornima", "Arisa",
                                            "Brian", "Hampus", "Nahid"};
 
+    /**
+     * Generates a random boss name by combining a name
+     * with a prefix, a suffix, or both.
+     * @return the randomly generated boss name
+     */
     public static String generate() {
         StringBuilder nameBuilder = new StringBuilder();
         int random = RandomGenerator.getDefault().nextInt(0, names.length);
