@@ -8,11 +8,15 @@ import player.equipment.Armor;
 import player.equipment.ItemGenerator;
 import player.equipment.Weapon;
 
+import java.awt.*;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class App {
+public class Main {
 
     private static Mage player;
     private static Enemy enemy;
@@ -28,7 +32,7 @@ public class App {
     private final static ResourcePotion.ResourcePotionType majorResourcePotion = ResourcePotion.ResourcePotionType.MAJOR;
 
     @SuppressWarnings("unchecked")
-    public static void main() {
+    public static void main(String[] args) throws URISyntaxException, IOException {
 
         Javalin app = Javalin.create(config ->
                 config.staticFiles.add("/public")).start(1337);
@@ -243,9 +247,9 @@ public class App {
             context.json(Map.of());
         });
 
-        // if (Desktop.isDesktopSupported()) {
-        //     Desktop.getDesktop().browse(new URI("http://localhost:8080"));
-        // }
+        if (Desktop.isDesktopSupported()) {
+            Desktop.getDesktop().browse(new URI("http://localhost:1337"));
+        }
     }
 
     public static Map<String, String> enemyInfo() {
