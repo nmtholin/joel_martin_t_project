@@ -1,7 +1,7 @@
-package player.abilities;
+package player;
 
 import enemy.Enemy;
-import player.Mage;
+
 import java.util.random.RandomGenerator;
 
 public class Fireball {

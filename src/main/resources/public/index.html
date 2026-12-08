@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <link rel="stylesheet" href="style.css">
+    <title>MKUltra</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
 <div id="mainMenuDiv">
+    <h1 id="welcomeText" style="background-color: white">Welcome to World of Wizard!</h1>
     <button onclick="createCharacter()" id="createCharacterButton" class="mainMenuButton">Create Character</button>
     <input type="text" placeholder="Enter name" id="enterName" class="hidden">
     <button id="startButton" class="mainMenuButton hidden">Start</button>
-
 </div>
-<div id="gamePlayDiv">
-    <div class="runInfoDiv">
-        <h2 id="levelText" style="visibility: hidden"></h2>
-        <h2 id="enemiesKilledText" style="visibility: hidden"></h2>
+
+<div id="gameOverDiv" class="hidden">
+    <h1 id="gameOverResultText"></h1>
+    <h2 id="finalNormalKillsText" class="finalKillsText"></h2>
+    <h2 id="finalBossKillsText" class="finalKillsText"></h2>
+    <button id="restartButton" onclick="playAgain()">Play again</button>
+</div>
+
+<div id="gamePlayDiv" class="hidden">
+    <div id="runInfoDiv">
+        <h2 id="levelText"></h2>
+        <h2 id="enemiesKilledText"></h2>
     </div>
     <div>
         <div id="playerTakeDamageDiv" class="takeDamageDiv">
@@ -44,11 +55,11 @@
                 </div>
                 <div id="playerPotionsDiv" class="itemBox"></div>
             </div>
-            <img src="" id="playerImg" class="characterImgs" alt="">
+            <img src="" id="playerImg" class="characterImages" alt="">
         </div>
 
         <div id="actionsDiv" class="hidden">
-            <button id="offensiveButton" class="actionButton" onclick="offensiveSpell()"></button>
+            <button id="offensiveButton" class="actionButton" onclick="playerAttack()"></button>
             <button id="giveUpButton" class="actionButton" onclick="giveUp()">Give up</button>
         </div>
 
@@ -61,23 +72,17 @@
                 <h2 id="enemyName" class="name"></h2>
                 <h2 id="enemyHealthText" class="hpText"></h2>
             </div>
-            <img src="" id="enemyImg" class="characterImgs" alt="">
+                <img src="" id="enemyImg" class="characterImages" alt="">
         </div>
         <div id="lootArea" class="hidden">
             <h2 id="lootLabel">Loot (Choose one):</h2>
             <div id="item1" class="items"></div>
             <div id="item2" class="items"></div>
+            <div id="skipItem" class="items">Skip</div>
         </div>
 
     </div>
 </div>
-
-<div id="gameOverDiv" class="hidden">
-    <h1 id="gameOverResultText"></h1>
-    <h2 id="finalNormalKillsText" class="finalKillsText"></h2>
-    <h2 id="finalBossKillsText" class="finalKillsText"></h2>
-</div>
-
 <script src="script.js"></script>
 </body>
 </html>

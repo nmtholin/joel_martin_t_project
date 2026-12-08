@@ -4,6 +4,7 @@ import player.Player;
 
 public class HealthPotion implements Consumable {
 
+    // todo change to rarity?
     public enum HealthPotionType {
         LESSER, STANDARD, GREATER, MAJOR
     }
@@ -34,6 +35,7 @@ public class HealthPotion implements Consumable {
         }
     }
 
+    // for displaying of pickable potion
     public HealthPotion(HealthPotionType type) {
         switch (type) {
             case LESSER -> {

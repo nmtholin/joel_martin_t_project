@@ -1,21 +1,21 @@
 package player;
+
 import enemy.Boss;
 import enemy.Enemy;
 import enemy.NormalEnemy;
 import player.consumables.HealthPotion;
 import player.consumables.ResourcePotion;
 import player.equipment.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Player {
+public abstract class Player {
 
     private final String name;
     private int healthPoints;
-    private int maxHealth;
-    private final int startMaxHealth;
+    private int maxHealthPoints;
+    private final int startMaxHealthPoints;
     private int resourcePoints;
     private int maxResourcePoints;
     private final int startMaxResource;
@@ -30,8 +30,8 @@ public class Player {
         Objects.requireNonNull(name);
         this.name = name;
         healthPoints = 100;
-        maxHealth = 100;
-        startMaxHealth = 100;
+        maxHealthPoints = 100;
+        startMaxHealthPoints = 100;
         resourcePoints = 100;
         maxResourcePoints = 100;
         startMaxResource = 100;
@@ -40,7 +40,7 @@ public class Player {
     }
 
     public void restoreHealth(int amount) {
-        healthPoints = Math.min(maxHealth, healthPoints + amount);
+        healthPoints = Math.min(maxHealthPoints, healthPoints + amount);
     }
 
     public void restoreResource(int amount) {
@@ -63,8 +63,8 @@ public class Player {
         return healthPoints;
     }
 
-    public int getMaxHealth() {
-        return maxHealth;
+    public int getMaxHealthPoints() {
+        return maxHealthPoints;
     }
 
     public int getResourcePoints() {
@@ -109,7 +109,7 @@ public class Player {
 
     public void setArmor(Armor armor) {
         this.armor = armor;
-        maxHealth = startMaxHealth + armor.getHealthIncrease();
+        maxHealthPoints = startMaxHealthPoints + armor.getHealthIncrease();
         maxResourcePoints = startMaxResource + armor.getResourceIncrease();
     }
 
@@ -124,6 +124,7 @@ public class Player {
     public void addHealthPotion(HealthPotion healthPotion) {
         healthPotions.add(healthPotion);
     }
+
     public List<HealthPotion> getHealthPotions() {
         return healthPotions;
     }
@@ -131,6 +132,7 @@ public class Player {
     public void addResourcePotion(ResourcePotion resourcePotion) {
         resourcePotions.add(resourcePotion);
     }
+
     public List<ResourcePotion> getResourcePotions() {
         return resourcePotions;
     }

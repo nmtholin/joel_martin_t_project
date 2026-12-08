@@ -1,6 +1,5 @@
 package player;
 
-import player.abilities.Fireball;
 import player.equipment.Armor;
 import player.equipment.Weapon;
 
@@ -15,6 +14,13 @@ public class Mage extends Player {
         setArmor(new Armor(Armor.Rarity.COMMON));
     }
 
+    public Mage(String name, boolean testing) {
+        super(name);
+        fireball = new Fireball(this);
+        setWeapon(new Weapon(Weapon.Rarity.LEGENDARY));
+        setArmor(new Armor(Armor.Rarity.LEGENDARY));
+    }
+
     public Fireball getFireball() {
         return fireball;
     }
@@ -23,7 +29,6 @@ public class Mage extends Player {
     public String getOffensiveCastImage() {
         return "images/spells/fireball.png";
     }
-
 
     @Override
     public String getImage() {

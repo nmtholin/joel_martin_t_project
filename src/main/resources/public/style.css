@@ -7,6 +7,10 @@ body {
     background-size: cover;
 }
 
+.hidden {
+    visibility: hidden;
+}
+
 #mainMenuDiv {
     display: flex;
     flex-direction: column;
@@ -35,13 +39,13 @@ body {
 
 }
 
-.hidden {
-    visibility: hidden;
-}
-
-.runInfoDiv {
+#runInfoDiv {
     margin: auto;
     text-align: center;
+    background-color: white;
+    width: fit-content;
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 .characters {
@@ -121,20 +125,34 @@ body {
     position: relative;
     top: -22px;
 }
-#playerHealthText {
-    float: left;
-    margin-left: 40px;
+
+.hpText {
     background-color: red;
     padding-left: 10px;
     padding-right: 10px;
     color: white;
     text-shadow: 2px 1px black;
+    text-align: center;
+}
+
+#playerHealthText {
+    min-width: 150px;
+    float: left;
+    margin-left: 40px;
+}
+
+#enemyHealthText {
+    min-width: 150px;
+    width: fit-content;
+    margin: auto;
+    position: relative;
+    top: -2px;
 }
 
 #playerResourceText {
-    /*text-align: right;*/
+    min-width: 150px;
     float: right;
-    margin-right: 20px;
+    margin-right: 40px;
     padding-left: 10px;
     padding-right: 10px;
     color: white;
@@ -162,20 +180,7 @@ body {
     background-color: black;
 }
 
-#enemyHealthText {
-    width: fit-content;
-    margin: auto;
-    text-align: center;
-    position: relative;
-    top: -2px;
-    background-color: red;
-    padding-left: 10px;
-    padding-right: 10px;
-    color: white;
-    text-shadow: 2px 1px black;
-}
-
-.characterImgs {
+.characterImages {
     height: fit-content;
     max-width: 25vw;
     max-height: 60vh;
@@ -197,7 +202,6 @@ body {
     display: flex;
     flex-direction: row;
     width: fit-content;
-    /*outline: 2px solid red;*/
     margin: auto;
     transform: translateY(50px);
 }
@@ -213,7 +217,6 @@ body {
 
 .actionButton:hover {
     box-shadow: 5px 0 15px #faff2b, -5px 0 15px #faff2b;
-
 }
 
 #offensiveButton {
@@ -283,16 +286,24 @@ body {
 #gameOverDiv {
     background-color: green;
     width: 400px;
-    height: 200px;
+    height: fit-content;
     margin: auto;
     border: 4px solid black;
+    transform: translateY(70%);
 }
 
 #gameOverResultText {
     text-align: center;
-    padding-top: 10px;
 }
 
 .finalKillsText {
     text-align: center;
+}
+
+#restartButton {
+    position: relative;
+    margin-left: 30%;
+    margin-bottom: 2%;
+    height: 50px;
+    font-size: 2em;
 }

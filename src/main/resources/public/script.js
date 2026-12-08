@@ -1,5 +1,6 @@
 class Elements {
 
+    welcomeText = document.querySelector("#welcomeText");
     createCharacterButton = document.querySelector("#createCharacterButton");
     enterNameBox = document.querySelector("#enterName");
     mainMenu = document.querySelector("#mainMenuDiv");
@@ -7,6 +8,7 @@ class Elements {
 
     gamePlayDiv = document.querySelector("#gamePlayDiv");
 
+    runInfoDiv = document.querySelector("#runInfoDiv");
     levelText = document.querySelector("#levelText");
     enemiesKilledText = document.querySelector("#enemiesKilledText");
 
@@ -34,19 +36,19 @@ class Elements {
     enemyTakeDamageText = document.querySelector("#enemyTakeDamageText");
 
     lootArea = document.querySelector("#lootArea");
-    lootLabel = document.querySelector("#lootLabel");
     item1 = document.querySelector("#item1");
     item2 = document.querySelector("#item2");
+    skipItem = document.querySelector("#skipItem");
 
     gameOverDiv = document.querySelector("#gameOverDiv");
     gameOverResultText = document.querySelector("#gameOverResultText");
     finalNormalKillsText = document.querySelector("#finalNormalKillsText");
     finalBossKillsText = document.querySelector("#finalBossKillsText");
+
 }
 
 const element = new Elements();
 let enemyAlive;
-let playerAlive;
 
 async function call(path, content = null) {
     const response = await fetch(path, {
@@ -59,6 +61,7 @@ async function call(path, content = null) {
 }
 
 async function createCharacter() {
+    element.welcomeText.classList.add("hidden");
     element.createCharacterButton.remove();
     element.enterNameBox.classList.remove("hidden");
     element.startButton.classList.remove("hidden");
@@ -83,7 +86,6 @@ async function createCharacter() {
 
 async function start() {
     await getPlayer();
-    playerAlive = true;
     element.gamePlayDiv.classList.remove("hidden")
     element.mainMenu.classList.add("hidden");
     element.startButton.classList.add("hidden");
@@ -91,8 +93,6 @@ async function start() {
     element.playerItemsDiv.classList.remove("hidden");
     element.enemyDiv.classList.remove("hidden");
     element.enemyDiv.classList.add("characters");
-    element.levelText.style.visibility = "visible";
-    element.enemiesKilledText.style.visibility = "visible";
     await newEnemy();
     await update();
     await setBackground();
@@ -113,17 +113,39 @@ async function update() {
 }
 
 async function defeatedEnemy() {
-    const killData = await call("/updateRunInfo");
-    if (killData.kills === "3") {
-        await lootDropEquipment();
+    const data = await call("/updateRunInfo");
+    if (data.level === "3" && data.kills === "3") {
+        await gameOver("victory");
     } else {
-        const random1 = Math.random() * 10;
-        if (random1 >= 8) {
+        if (data.kills === "3") {
             await lootDropEquipment();
         } else {
-            await lootDropPotion();
+            const random1 = Math.random() * 10;
+            if (random1 >= 8) {
+                await lootDropEquipment();
+            } else {
+                await lootDropPotion();
+            }
         }
     }
+}
+
+async function gameOver(type) {
+    if (type === "victory") {
+        await call("/incrementKills");
+        element.gameOverResultText.textContent = "You win!";
+        element.gameOverDiv.style.backgroundColor = "green";
+    } else {
+        element.gameOverResultText.textContent = "You Died...";
+        element.gameOverDiv.style.backgroundColor = "red";
+    }
+    const totalKills = await call("/totalKills");
+    element.playerPotionsDiv.style.pointerEvents = "none";
+    element.runInfoDiv.classList.add("hidden");
+    element.actionsDiv.classList.add("hidden");
+    element.gameOverDiv.classList.remove("hidden");
+    element.finalNormalKillsText.textContent = `- Normal kills: ${totalKills.normal}`;
+    element.finalBossKillsText.textContent = `- Boss kills: ${totalKills.boss}`;
 }
 
 async function lootDropEquipment() {
@@ -162,6 +184,7 @@ function lootListeners(itemChoice1, itemChoice2) {
     const removeListeners = () => {
         element.item1.removeEventListener("click", onItem1Click);
         element.item2.removeEventListener("click", onItem2Click);
+        element.skipItem.removeEventListener("click", onSkipClick);
     };
 
     const onItem1Click = async () => {
@@ -174,27 +197,20 @@ function lootListeners(itemChoice1, itemChoice2) {
         await chooseLoot(itemChoice2);
     }
 
+    const onSkipClick = async () => {
+        removeListeners();
+        await chooseLoot("skip");
+    }
+
     element.item1.addEventListener("click", onItem1Click);
     element.item2.addEventListener("click", onItem2Click);
+    element.skipItem.addEventListener("click", onSkipClick);
 
 }
 
 async function chooseLoot(chosenLoot) {
     await call("/chosenLoot", chosenLoot);
-    // switch (chosenLoot) {
-    //     case "weapon":
-    //         await updatePlayerWeapon();
-    //         break;
-    //     case "armor":
-    //         await updatePlayerArmor();
-    //         break;
-    //     case "healthPotion":
-    //     case "resourcePotion":
-    //         await updatePlayerPotions();
-    //         break;
-    // }
     element.lootArea.classList.add("hidden");
-
     await updatePlayerPotions();
     await updatePlayerArmor();
     await updatePlayerWeapon();
@@ -220,10 +236,9 @@ function lootRarityColor(rarity) {
 
 async function updatePlayerHealth() {
     const data = await call("/updatePlayerHealth");
-    element.playerHealthText.textContent = `HP ${data.currentHealth}/${data.maxHealth}`
+    element.playerHealthText.textContent = `HP: ${data.currentHealth}/${data.maxHealth}`
     if (data.isAlive === "false") {
-        playerAlive = false;
-        checkPlayerAlive();
+        await gameOver("defeat");
     }
 }
 
@@ -291,7 +306,7 @@ async function updatePlayerPotions() {
 
 async function updateEnemyHealth() {
     const data = await call("/updateEnemyHealth");
-    element.enemyHealthText.textContent = `HP ${data.currentHealth}/${data.maxHealth}`
+    element.enemyHealthText.textContent = `HP: ${data.currentHealth}/${data.maxHealth}`
     if (data.isAlive === "false") {
         enemyAlive = false;
     }
@@ -307,10 +322,41 @@ async function newEnemy() {
     const data = await call("/newEnemy");
     element.enemyName.textContent = data.enemyName;
     element.enemyImg.src = data.enemyImg;
+    await adjustEnemyImg();
     element.enemyHealthText.textContent = `HP: ${data.enemyHealth}/${data.enemyMaxHealth}`;
     enemyAlive = true;
     await updatePlayerHealth();
     await updateResource();
+}
+
+async function adjustEnemyImg() {
+    const runInfo = await call("/updateRunInfo");
+    element.enemyImg.style.minHeight = "auto";
+    element.enemyImg.style.transform = "translateY(0px)translateX(0px)";
+    element.enemyImg.style.position = "fixed";
+    switch (runInfo.level) {
+        case "1": {
+            if (runInfo.kills !== "3") {
+                element.enemyImg.style.transform = "translateY(10vh)translateX(6vw)";
+                element.enemyImg.style.position = "relative";
+            } else {
+                element.enemyImg.style.minHeight = "70vh";
+            }
+            break;
+        }
+        case "2": {
+            if (runInfo.kills !== "3") {
+                element.enemyImg.style.transform = "translateX(-20px)";
+            }
+            break;
+        }
+        case "3": {
+            if (runInfo.kills === "3") {
+                element.enemyImg.style.minHeight = "70vh";
+                element.enemyImg.style.transform = "translateX(-5vw)";
+            }
+        }
+    }
 }
 
 async function incrementKills() {
@@ -326,7 +372,7 @@ async function getPlayer() {
     element.playerResourceText.textContent = `RP: ${data.playerResource}/${data.playerMaxResource}`;
 }
 
-async function offensiveSpell() {
+async function playerAttack() {
     const data = await call("/playerAction", JSON.stringify({action: "offensive"}));
 
     element.offensiveButton.classList.add("hidden");
@@ -367,17 +413,7 @@ async function usePotion(potion) {
 }
 
 async function giveUp() {
-    playerAlive = false;
-
-    checkPlayerAlive();
-}
-
-function checkPlayerAlive() {
-    if (!playerAlive) {
-        element.gameOverResultText.textContent = "You Died...";
-        element.gameOverDiv.style.backgroundColor = "red";
-        element.gameOverDiv.classList.remove("hidden");
-    }
+    await gameOver("defeat");
 }
 
 async function enemyAttack() {
@@ -404,4 +440,15 @@ async function enemyAttack() {
         element.enemyHealthText.textContent = "Dead";
         await defeatedEnemy();
     }
+}
+
+async function playAgain() {
+    element.gameOverDiv.classList.add("hidden");
+    element.gamePlayDiv.classList.add("hidden");
+    element.mainMenu.classList.remove("hidden");
+    element.playerPotionsDiv.innerHTML = "";
+    element.playerPotionsDiv.style.pointerEvents = "auto";
+    document.body.style.backgroundImage = `url("images/backgrounds/windows.jpg")`;
+    await call("/playAgain");
+    await createCharacter();
 }

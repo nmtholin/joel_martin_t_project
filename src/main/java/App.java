@@ -26,21 +26,12 @@ public class App {
     private final static ResourcePotion.ResourcePotionType standardResourcePotion = ResourcePotion.ResourcePotionType.STANDARD;
     private final static ResourcePotion.ResourcePotionType greaterResourcePotion = ResourcePotion.ResourcePotionType.GREATER;
     private final static ResourcePotion.ResourcePotionType majorResourcePotion = ResourcePotion.ResourcePotionType.MAJOR;
-    private final static Armor.Rarity commonArmor = Armor.Rarity.COMMON;
-    private final static Armor.Rarity uncommonArmor = Armor.Rarity.UNCOMMON;
-    private final static Armor.Rarity rareArmor = Armor.Rarity.RARE;
-    private final static Armor.Rarity legendaryArmor = Armor.Rarity.LEGENDARY;
-    private final static Weapon.Rarity commonWeapon = Weapon.Rarity.COMMON;
-    private final static Weapon.Rarity uncommonWeapon = Weapon.Rarity.UNCOMMON;
-    private final static Weapon.Rarity rareWeapon = Weapon.Rarity.RARE;
-    private final static Weapon.Rarity legendaryWeapon = Weapon.Rarity.LEGENDARY;
 
     @SuppressWarnings("unchecked")
     public static void main() {
 
-        Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/public");
-        }).start(1337);
+        Javalin app = Javalin.create(config ->
+                config.staticFiles.add("/public")).start(1337);
 
         app.post("/newEnemy", context -> {
             enemy = EnemyGenerator.create(level, enemiesKilled);
@@ -53,15 +44,13 @@ public class App {
             Map<String, String> body = context.bodyAsClass(Map.class);
             String name = body.get("name");
             player = new Mage(name);
-
         });
 
         app.post("/loot", context -> {
-            context.json(postLoot(context.body()));
+                context.json(postLoot(context.body()));
         });
 
         app.post("/chosenLoot", context -> {
-            System.out.println(context.body());
             try {
                 String[] result = context.body().split(",");
                 switch (result[0]) {
@@ -78,21 +67,12 @@ public class App {
                         context.json(Map.of());
                     }
                     case "healthPotion" -> {
-                        System.out.println("hello");
                         HealthPotion healthPotion;
                         switch (level) {
-                            case 1 -> {
-                                healthPotion = new HealthPotion(lesserHealthPotion, player);
-                            }
-                            case 2 -> {
-                                healthPotion = new HealthPotion(standardHealthPotion, player);
-                            }
-                            case 3 -> {
-                                healthPotion = new HealthPotion(greaterHealthPotion, player);
-                            }
-                            default -> {
-                                healthPotion = new HealthPotion(majorHealthPotion, player);
-                            }
+                            case 1 -> healthPotion = new HealthPotion(lesserHealthPotion, player);
+                            case 2 -> healthPotion = new HealthPotion(standardHealthPotion, player);
+                            case 3 -> healthPotion = new HealthPotion(greaterHealthPotion, player);
+                            default -> healthPotion = new HealthPotion(majorHealthPotion, player);
                         }
                         player.addHealthPotion(healthPotion);
                         context.json(Map.of());
@@ -100,26 +80,18 @@ public class App {
                     case "resourcePotion" -> {
                         ResourcePotion resourcePotion;
                         switch (level) {
-                            case 1 -> {
-                                resourcePotion = new ResourcePotion(lesserResourcePotion, player);
-                            }
-                            case 2 -> {
-                                resourcePotion = new ResourcePotion(standardResourcePotion, player);
-                            }
-                            case 3 -> {
-                                resourcePotion = new ResourcePotion(greaterResourcePotion, player);
-                            }
-                            default -> {
-                                resourcePotion = new ResourcePotion(majorResourcePotion, player);
-                            }
+                            case 1 -> resourcePotion = new ResourcePotion(lesserResourcePotion, player);
+                            case 2 -> resourcePotion = new ResourcePotion(standardResourcePotion, player);
+                            case 3 -> resourcePotion = new ResourcePotion(greaterResourcePotion, player);
+                            default -> resourcePotion = new ResourcePotion(majorResourcePotion, player);
                         }
                         player.addResourcePotion(resourcePotion);
                         context.json(Map.of());
                     }
+                    default -> context.json(Map.of());
 
                 }
-            } catch (Exception _) {
-            }
+            } catch (Exception _) {}
         });
 
         app.post("/player", context -> {
@@ -135,7 +107,7 @@ public class App {
             context.json(Map.of(
                     "isAlive", String.valueOf(player.isAlive()),
                     "currentHealth", player.getHealthPoints(),
-                    "maxHealth", player.getMaxHealth()));
+                    "maxHealth", player.getMaxHealthPoints()));
         });
 
         app.post("/updateResource", context -> {
@@ -250,7 +222,6 @@ public class App {
             if (enemiesKilled == 4) {
                 enemiesKilled = 0;
                 if (level != 3) {
-                    // todo endless?
                     level++;
                 }
             }
@@ -259,15 +230,34 @@ public class App {
                     "kills", enemiesKilled));
         });
 
+        app.post("/totalKills", context -> {
+            context.json(Map.of(
+                    "normal", player.getNormalKills(),
+                    "boss", player.getBossKills()
+            ));
+        });
+
+        app.post("/playAgain", context -> {
+            level = 1;
+            enemiesKilled = 0;
+            context.json(Map.of());
+        });
+
         // if (Desktop.isDesktopSupported()) {
         //     Desktop.getDesktop().browse(new URI("http://localhost:8080"));
         // }
     }
 
     public static Map<String, String> enemyInfo() {
+        String enemyImg;
+        if (enemiesKilled == 3) {
+            enemyImg = Images.bosses[level -1];
+        } else {
+            enemyImg = Images.normalEnemies[level - 1];
+        }
         return Map.of(
                 "enemyName", enemy.getName(),
-                "enemyImg", Images.enemies[level - 1],
+                "enemyImg", enemyImg,
                 "enemyHealth", String.valueOf(enemy.getHp()),
                 "enemyMaxHealth", String.valueOf(enemy.getMaxHp())
         );
@@ -278,7 +268,7 @@ public class App {
                 "playerName", player.getName(),
                 "playerImg", player.getImage(),
                 "playerHealth", String.valueOf(player.getHealthPoints()),
-                "playerMaxHealth", String.valueOf(player.getMaxHealth()),
+                "playerMaxHealth", String.valueOf(player.getMaxHealthPoints()),
                 "playerResource", String.valueOf(player.getResourcePoints()),
                 "playerMaxResource", String.valueOf(player.getMaxResourcePoints()),
                 "playerOffensive", player.getFireball().getName(),

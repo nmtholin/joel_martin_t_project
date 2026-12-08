@@ -11,7 +11,6 @@ public class Weapon {
     private final String name;
     private final Rarity rarity;
 
-
     public Weapon(Rarity rarity) {
         this.rarity = rarity;
         switch (rarity) {
