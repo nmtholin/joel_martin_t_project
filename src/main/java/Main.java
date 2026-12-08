@@ -247,9 +247,6 @@ public class Main {
             context.json(Map.of());
         });
 
-        if (Desktop.isDesktopSupported()) {
-            Desktop.getDesktop().browse(new URI("http://localhost:1337"));
-        }
     }
 
     public static Map<String, String> enemyInfo() {
