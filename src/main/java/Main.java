@@ -181,7 +181,6 @@ public class Main {
                             "image", player.getOffensiveCastImage()));
                 }
                 case "forfeit" -> {
-                    // todo
                 }
             }
         });
@@ -244,6 +243,11 @@ public class Main {
 
     }
 
+    /**
+     * Collects and returns information about an enemy.
+     *
+     * @return Map of enemy info (name, image, current health points, max health points).
+     */
     public static Map<String, String> enemyInfo() {
         String enemyImg;
         if (enemiesKilled == 3) {
@@ -259,6 +263,12 @@ public class Main {
         );
     }
 
+    /**
+     * Collects and returns information about the player.
+     *
+     * @return Map of player info (name, image, current health points, max health points,
+     * current resource points, max resource points, name of player's attack, and if player is alive).
+     */
     public static Map<String, String> playerInfo() {
         return Map.of(
                 "playerName", player.getName(),
@@ -272,6 +282,12 @@ public class Main {
         );
     }
 
+    /**
+     * Collects and returns information about loot that an enemy has dropped.
+     *
+     * @param lootType Can be either equipment or potion.
+     * @return Map of the loot's stats.
+     */
     public static Map<String, Map<String, String>> postLoot(String lootType) {
 
         if (lootType.equals("equipment")) {

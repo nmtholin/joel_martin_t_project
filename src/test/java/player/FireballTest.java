@@ -4,8 +4,7 @@ import enemy.Enemy;
 import enemy.EnemyGenerator;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FireballTest {
 
@@ -32,6 +31,8 @@ public class FireballTest {
 
         assertTrue(enemy.getHp() < enemyHealthBefore);
         assertEquals(player.getResourcePoints(), expectedResourceAfter);
+
+        assertThrows(NullPointerException.class, () -> player.getFireball().cast(null));
 
     }
 

@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 import player.equipment.Armor;
 import player.equipment.Weapon;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
 
@@ -46,6 +45,15 @@ public class PlayerTest {
     }
 
     @Test
+    void isAliveTest() {
+        Player newPlayer = new Mage("New");
+        assertTrue(newPlayer.isAlive());
+
+        newPlayer.takeDamage(100);
+        assertFalse(newPlayer.isAlive());
+    }
+
+    @Test
     void restoreHealthTest() {
         player.takeDamage(50);
         int healthBeforeRestore = player.getHealthPoints();
@@ -78,6 +86,8 @@ public class PlayerTest {
         assertEquals(1, player.getBossKills());
         player.incrementKills(bossEnemy);
         assertEquals(2, player.getBossKills());
+
+        assertThrows(NullPointerException.class, () -> player.incrementKills(null));
     }
 
     @Test

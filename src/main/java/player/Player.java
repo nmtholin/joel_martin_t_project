@@ -121,6 +121,9 @@ public abstract class Player {
      * @param enemy The enemy that was killed.
      */
     public void incrementKills(Enemy enemy) {
+        if (enemy == null) {
+            throw new NullPointerException();
+        }
         if (enemy instanceof Boss) {
             bossKills++;
         } else if (enemy instanceof NormalEnemy) {

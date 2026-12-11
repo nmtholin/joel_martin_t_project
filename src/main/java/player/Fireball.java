@@ -28,6 +28,9 @@ public class Fireball {
      * @return The fireball's inflicted damage
      */
     public int cast(Enemy target) {
+        if (target == null) {
+            throw new NullPointerException();
+        }
         int min = minDamage + player.getWeapon().getMinDamage();
         int max = maxDamage + player.getWeapon().getMaxDamage();
         player.decreaseResource(resourceCost);
