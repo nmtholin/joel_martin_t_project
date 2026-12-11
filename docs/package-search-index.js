@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"enemy"},{"l":"player"},{"l":"player.consumables"},{"l":"player.equipment"}];updateSearchResults();
