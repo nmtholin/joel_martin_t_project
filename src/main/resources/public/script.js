@@ -93,6 +93,7 @@ async function start() {
     element.playerItemsDiv.classList.remove("hidden");
     element.enemyDiv.classList.remove("hidden");
     element.enemyDiv.classList.add("characters");
+    element.runInfoDiv.classList.remove("hidden");
     await newEnemy();
     await update();
     await setBackground();
