@@ -32,7 +32,7 @@ public class Main {
     public static void main(String[] args) {
 
         Javalin app = Javalin.create(config ->
-                config.staticFiles.add("/public")).start(0);
+                config.staticFiles.add("/public")).start(1337);
 
         app.post("/newEnemy", context -> {
             enemy = EnemyGenerator.create(level, enemiesKilled);
