@@ -9,9 +9,6 @@ import player.equipment.ItemGenerator;
 import player.equipment.Weapon;
 
 import java.awt.*;
-import java.io.IOException;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,10 +29,10 @@ public class Main {
     private final static ResourcePotion.ResourcePotionType majorResourcePotion = ResourcePotion.ResourcePotionType.MAJOR;
 
     @SuppressWarnings("unchecked")
-    public static void main(String[] args) throws URISyntaxException, IOException {
+    public static void main(String[] args) {
 
         Javalin app = Javalin.create(config ->
-                config.staticFiles.add("/public")).start(1337);
+                config.staticFiles.add("/public")).start(0);
 
         app.post("/newEnemy", context -> {
             enemy = EnemyGenerator.create(level, enemiesKilled);
@@ -55,7 +52,6 @@ public class Main {
         });
 
         app.post("/chosenLoot", context -> {
-            try {
                 String[] result = context.body().split(",");
                 switch (result[0]) {
                     case "weapon" -> {
@@ -95,7 +91,6 @@ public class Main {
                     default -> context.json(Map.of());
 
                 }
-            } catch (Exception _) {}
         });
 
         app.post("/player", context -> {
