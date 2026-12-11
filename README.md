@@ -9,6 +9,8 @@ Your objective, if you choose to accept, is to slay your enemies and collect the
 There are 3 levels. In each level you must defeat 3 normal enemies before you can face the boss and destroy them!
 
 ### How to start
+**Make sure port 1337 is available.**
+
 Run these commands in a terminal in the projects root catalog. Use git bash for windows, **very important!**
 
 1. bash build.sh
@@ -17,6 +19,7 @@ Run these commands in a terminal in the projects root catalog. Use git bash for 
 4. Have fun!
 
 Keep the terminal open after running the scripts.
+
 
 ### How to play
 You will see your character on the right side of the screen and an enemy on the left side.
