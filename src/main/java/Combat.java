@@ -1,5 +1,8 @@
 import enemy.Enemy;
 
+/**
+ * Contains methods for player attack and enemy attack.
+ */
 public record Combat() {
 
     public static int playerAttack(Enemy target) {

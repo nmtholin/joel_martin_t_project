@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Base class for a player.
+ */
 public abstract class Player {
 
     private final String name;
@@ -39,18 +42,38 @@ public abstract class Player {
         resourcePotions = new ArrayList<>();
     }
 
+    /**
+     * Restores player health points by a specified amount.
+     *
+     * @param amount Amount of health to restore.
+     */
     public void restoreHealth(int amount) {
         healthPoints = Math.min(maxHealthPoints, healthPoints + amount);
     }
 
+    /**
+     * Restores player resource points by a specified amount.
+     *
+     * @param amount Amount of resource to restore.
+     */
     public void restoreResource(int amount) {
         resourcePoints = Math.min(maxResourcePoints, resourcePoints + amount);
     }
 
+    /**
+     * Decreases player health points by a specified amount.
+     *
+     * @param damage Amount of health to decrease.
+     */
     public void takeDamage(int damage) {
         healthPoints = Math.max(0, healthPoints - damage);
     }
 
+    /**
+     * Checks if players health points is above 0. If true, return true else return false.
+     *
+     * @return true if players health is above 0 else false.
+     */
     public boolean isAlive() {
         return healthPoints > 0;
     }
@@ -75,6 +98,11 @@ public abstract class Player {
         return maxResourcePoints;
     }
 
+    /**
+     * Decreases player resource points by specified amount. Used for when player casts a spell.
+     *
+     * @param amount Amount to decrease resource by.
+     */
     public void decreaseResource(int amount) {
         resourcePoints -= amount;
     }
@@ -87,6 +115,11 @@ public abstract class Player {
         return bossKills;
     }
 
+    /**
+     * Increments players {@code normalKills} or {@code bossKills} attributes by 1, depending on if the enemy is normal or a boss.
+     *
+     * @param enemy The enemy that was killed.
+     */
     public void incrementKills(Enemy enemy) {
         if (enemy instanceof Boss) {
             bossKills++;
@@ -121,6 +154,11 @@ public abstract class Player {
         return null;
     }
 
+    /**
+     * Adds a health potion to the players {@code healthPotions} list.
+     *
+     * @param healthPotion The health potion to add to the list.
+     */
     public void addHealthPotion(HealthPotion healthPotion) {
         healthPotions.add(healthPotion);
     }
@@ -129,6 +167,11 @@ public abstract class Player {
         return healthPotions;
     }
 
+    /**
+     * Adds a resource potion to the players {@code resourcePotions} list.
+     *
+     * @param resourcePotion The resource potion to add to the list.
+     */
     public void addResourcePotion(ResourcePotion resourcePotion) {
         resourcePotions.add(resourcePotion);
     }

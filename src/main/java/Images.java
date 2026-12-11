@@ -1,3 +1,6 @@
+/**
+ * Collected images for enemies (normal and bosses) and backgrounds
+ */
 public class Images {
 
     private final static String imp = "images/enemies/imp.png";
@@ -9,7 +12,6 @@ public class Images {
     private final static String skeletonBoss = "images/enemies/skeletor.png";
     private final static String minotaurBoss = "images/enemies/taurus.png";
     public static String[] bosses = {impBoss, skeletonBoss, minotaurBoss};
-
 
     public static String windows = "images/backgrounds/windows.jpg";
     public static String cowField = "images/backgrounds/cow_field.jpg";

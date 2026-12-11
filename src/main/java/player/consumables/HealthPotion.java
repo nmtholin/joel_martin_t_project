@@ -2,9 +2,11 @@ package player.consumables;
 
 import player.Player;
 
+/**
+ * A health potion that can restore the player's health. Has different types that restore different amounts of health.
+ */
 public class HealthPotion implements Consumable {
 
-    // todo change to rarity?
     public enum HealthPotionType {
         LESSER, STANDARD, GREATER, MAJOR
     }
@@ -57,6 +59,9 @@ public class HealthPotion implements Consumable {
         }
     }
 
+    /**
+     * Calls the player's {@code restoreHealth} method. Sends the potions {@code restoreAmount} as argument.
+     */
     public void use() {
         player.restoreHealth(restoreAmount);
     }

@@ -1,5 +1,8 @@
 package player.equipment;
 
+/**
+ * Weapon for the player. Can have different rarities that increase the weapons damage by different amounts.
+ */
 public class Weapon {
 
     public enum Rarity {

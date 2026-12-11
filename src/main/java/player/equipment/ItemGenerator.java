@@ -1,8 +1,17 @@
 package player.equipment;
 import java.util.random.RandomGenerator;
 
+/**
+ * Generates equipment for the player. Weapons or armor.
+ */
 public class ItemGenerator {
 
+    /**
+     * Creates a weapon with a rarity decided by the game level. Small chance of a legendary rarity regardless of game level.
+     *
+     * @param level Current game level. Used to decide the rarity of the created weapon.
+     * @return The created weapon
+     */
     public static Weapon createWeapon(int level) {
 
         Weapon.Rarity rarity;
@@ -28,6 +37,12 @@ public class ItemGenerator {
         return new Weapon(rarity);
     }
 
+    /**
+     * Creates armor with a rarity decided by the game level. Small chance of a legendary rarity regardless of game level.
+     *
+     * @param level Current game level. Used to decide the rarity of the created armor.
+     * @return The created armor.
+     */
     public static Armor createArmor(int level) {
 
         int random = RandomGenerator.getDefault().nextInt(0, 21);

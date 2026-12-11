@@ -4,6 +4,9 @@ import enemy.Enemy;
 
 import java.util.random.RandomGenerator;
 
+/**
+ * Damaging spell for the {@link Mage}.
+ */
 public class Fireball {
 
     private final int minDamage;
@@ -18,6 +21,12 @@ public class Fireball {
         resourceCost = 5;
     }
 
+    /**
+     * Casts a fireball on an enemy by calling the enemy's {@code takeDamage} method with a semi-randomly generated damage as argument.
+     *
+     * @param target The enemy that the fireball will be cast on.
+     * @return The fireball's inflicted damage
+     */
     public int cast(Enemy target) {
         int min = minDamage + player.getWeapon().getMinDamage();
         int max = maxDamage + player.getWeapon().getMaxDamage();

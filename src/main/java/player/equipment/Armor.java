@@ -1,5 +1,8 @@
 package player.equipment;
 
+/**
+ * Armor for the player. Can have different rarities that increase the players stats (health points, resource points) by different amounts.
+ */
 public class Armor {
 
     public enum Rarity {

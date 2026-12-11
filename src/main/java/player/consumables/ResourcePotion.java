@@ -2,6 +2,9 @@ package player.consumables;
 
 import player.Player;
 
+/**
+ * A resource potion that can restore the player's resource. Has different types that restore different amounts of resource.
+ */
 public class ResourcePotion implements Consumable {
 
     public enum ResourcePotionType {
@@ -34,6 +37,7 @@ public class ResourcePotion implements Consumable {
         }
     }
 
+    // for displaying of pickable potion
     public ResourcePotion(ResourcePotionType type) {
         switch (type) {
             case LESSER -> {
@@ -55,6 +59,9 @@ public class ResourcePotion implements Consumable {
         }
     }
 
+    /**
+     * Calls the player's {@code restoreResource} method. Sends the potions {@code restoreAmount} as argument.
+     */
     public void use() {
         player.restoreResource(restoreAmount);
     }

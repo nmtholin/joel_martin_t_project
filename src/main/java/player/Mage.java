@@ -14,13 +14,6 @@ public class Mage extends Player {
         setArmor(new Armor(Armor.Rarity.COMMON));
     }
 
-    public Mage(String name, boolean testing) {
-        super(name);
-        fireball = new Fireball(this);
-        setWeapon(new Weapon(Weapon.Rarity.LEGENDARY));
-        setArmor(new Armor(Armor.Rarity.LEGENDARY));
-    }
-
     public Fireball getFireball() {
         return fireball;
     }
